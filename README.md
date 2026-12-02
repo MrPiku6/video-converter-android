@@ -5,7 +5,7 @@
 [![Kotlin](https://img.shields.io/badge/Kotlin-Jetpack%20Compose-7F52FF.svg?logo=kotlin&logoColor=white)](https://kotlinlang.org/)
 [![FFmpegKit](https://img.shields.io/badge/FFmpegKit-8.1.7%20(Full%20GPL)-007808.svg)](https://github.com/ffmpegkit-maintained/ffmpeg-kit)
 
-[![Get it on Google Play](https://img.shields.io/badge/Google_Play-Download_App-414141?style=for-the-badge&logo=google-play&logoColor=white)](https://play.google.com/store/apps/details?id=com.pro.videoconverter)
+[![Get it on Google Play](https://img.shields.io/badge/Get_it_on-Google_Play-01875F?style=for-the-badge&labelColor=1F1F1F&logo=google-play&logoColor=3DDC84)](https://play.google.com/store/apps/details?id=com.pro.videoconverter)
 
 An Android **Video & Audio Converter** built with **Kotlin**, **Jetpack Compose (Material 3)**, and **FFmpegKit (`ffmpeg-kit-full-gpl`)** for offline on-device video transcoding, compression, trimming, merging, audio extraction, and social media framing.
 
