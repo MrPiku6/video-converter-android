@@ -27,9 +27,14 @@ An Android **Video & Audio Converter** built with **Kotlin**, **Jetpack Compose 
 
 ## Build & Setup
 
-1. Open the project in **Android Studio** (JDK 21, Android SDK 36, `minSdk = 29`).
-2. Sync Gradle and run the `app` module on an Android 10+ device or emulator.
-3. For your own release builds, replace the Google test AdMob IDs in `app/src/main/AndroidManifest.xml` and `app/src/main/java/com/videoconverter/ads/AdMobManager.kt`, and configure your own signing config or optional R8 optimization in `app/build.gradle.kts`.
+1. Clone this repository:
+   ```bash
+   git clone https://github.com/MrPiku6/video-converter-android.git
+   cd video-converter-android
+   ```
+2. Open the project in **Android Studio** (JDK 21, Android SDK 36, `minSdk = 29`).
+3. Sync Gradle and run the `app` module on an Android 10+ device or emulator.
+4. For your own release builds, replace the Google test AdMob IDs in `app/src/main/AndroidManifest.xml` and `app/src/main/java/com/videoconverter/ads/AdMobManager.kt`, and configure your own signing config or optional R8 optimization in `app/build.gradle.kts`.
 
 ## Third-Party Notices
 
@@ -38,3 +43,8 @@ See [THIRD_PARTY_NOTICES.md](./THIRD_PARTY_NOTICES.md) for FFmpeg, FFmpegKit, an
 ## License
 
 This project is licensed under the **GNU General Public License v3.0 (GPL-3.0)**. See the [LICENSE](./LICENSE) file for the full license text.
+
+## Contact & Support
+
+- **Email:** [mrpiku323@gmail.com](mailto:mrpiku323@gmail.com)
+- **Bug Reports & Feature Requests:** [GitHub Issues](https://github.com/MrPiku6/video-converter-android/issues)
