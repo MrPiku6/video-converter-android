@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Single-colour silhouette of the logo for Android 13+ themed icons.
+     The system tints it; arrows, play button and clapper stripes are cut-outs. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <group
+        android:scaleX="0.17"
+        android:scaleY="0.17"
+        android:translateX="10.7350"
+        android:translateY="10.7775">
+
+        <!-- Lower clapper slate with conversion arrows + play button cut out -->
+        <path
+            android:fillColor="#FF000000"
+            android:fillType="evenOdd"
+            android:pathData="M144,212 H368 A28,28 0 0 1 396,240 V372 A28,28 0 0 1 368,400 H144 A28,28 0 0 1 116,372 V240 A28,28 0 0 1 144,212 Z M213.2,292.1 A11.1,11.1 0 0 1 192.3,285.3 A67,67 0 0 1 308.8,264.8 L314.1,258.1 Q315.8,255.9 315.3,259.8 L311.3,290.6 Q310.8,294.4 307.3,293.2 L285.5,285.3 Q282.0,284.1 285.3,282.1 L291.5,278.3 A45,45 0 0 0 213.2,292.1 Z M298.8,319.9 A11.1,11.1 0 0 1 319.7,326.7 A67,67 0 0 1 203.2,347.2 L197.9,353.9 Q196.2,356.1 196.7,352.2 L200.7,321.4 Q201.2,317.6 204.7,318.8 L226.5,326.7 Q230.0,327.9 226.7,329.9 L220.5,333.7 A45,45 0 0 0 298.8,319.9 Z M251.0,289.85 L272.5,302.25 Q279.0,306.0 272.5,309.75 L251.0,322.15 Q244.5,325.9 244.5,318.4 L244.5,293.6 Q244.5,286.1 251.0,289.85 Z" />
+
+        <!-- Lifted top clapper arm (tilted -11 deg around the hinge) with stripe + hinge cut-outs -->
+        <group
+            android:pivotX="136"
+            android:pivotY="184"
+            android:rotation="-11">
+            <path
+                android:fillColor="#FF000000"
+                android:fillType="evenOdd"
+                android:pathData="M130,156 H382 A14,14 0 0 1 396,170 V186 A14,14 0 0 1 382,200 H130 A14,14 0 0 1 116,186 V170 A14,14 0 0 1 130,156 Z M177.69,200 L196.31,156 L232.31,156 L213.69,200 Z M245.69,200 L264.31,156 L300.31,156 L281.69,200 Z M313.69,200 L332.31,156 L368.31,156 L349.69,200 Z M141,178 A5,5 0 1 0 131,178 A5,5 0 1 0 141,178 Z" />
+        </group>
+    </group>
+</vector>

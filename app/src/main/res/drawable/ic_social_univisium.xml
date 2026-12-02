@@ -1,0 +1,34 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <!-- 2:1 Streaming Chassis -->
+    <path
+        android:pathData="M22,7H2C0.9,7 0,7.9 0,9V17C0,18.1 0.9,19 2,19H22C23.1,19 24,18.1 24,17V9C24,7.9 23.1,7 22,7Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:startX="0"
+                android:startY="7"
+                android:endX="24"
+                android:endY="19"
+                android:type="linear">
+                <item android:color="#FF7C4DFF" android:offset="0.0" />
+                <item android:color="#FF536DFE" android:offset="1.0" />
+            </gradient>
+        </aapt:attr>
+    </path>
+    <!-- Top & Bottom Filmstrip Sprocket Holes -->
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M3,8.5H5V10H3V8.5ZM8,8.5H10V10H8V8.5ZM13,8.5H15V10H13V8.5ZM18,8.5H20V10H18V8.5ZM3,16H5V17.5H3V16ZM8,16H10V17.5H8V16ZM13,16H15V17.5H13V16ZM18,16H20V17.5H18V16Z" />
+    <!-- 2:1 Screen Window -->
+    <path
+        android:fillColor="#33000000"
+        android:pathData="M2,11H22V15H2V11Z" />
+    <!-- Center Widescreen Film Play Triangle -->
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M11,11.8L14,13L11,14.2V11.8Z" />
+</vector>

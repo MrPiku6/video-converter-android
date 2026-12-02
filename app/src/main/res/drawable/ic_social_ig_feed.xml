@@ -1,0 +1,37 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <!-- 4:5 Portrait Outer Card -->
+    <path
+        android:pathData="M17.5,2H6.5C4.57,2 3,3.57 3,5.5V18.5C3,20.43 4.57,22 6.5,22H17.5C19.43,22 21,20.43 21,18.5V5.5C21,3.57 19.43,2 17.5,2Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:startX="3"
+                android:startY="22"
+                android:endX="21"
+                android:endY="2"
+                android:type="linear">
+                <item android:color="#FF00E5FF" android:offset="0.0" />
+                <item android:color="#FF0091EA" android:offset="1.0" />
+            </gradient>
+        </aapt:attr>
+    </path>
+    <!-- Header Avatar and Handle Line -->
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M7,5.5C7,4.95 6.55,4.5 6,4.5C5.45,4.5 5,4.95 5,5.5C5,6.05 5.45,6.5 6,6.5C6.55,6.5 7,6.05 7,5.5ZM8.5,5H14.5V6H8.5V5Z" />
+    <!-- 4:5 Photo Frame Area -->
+    <path
+        android:fillColor="#33FFFFFF"
+        android:pathData="M5,8H19V19H5V8Z" />
+    <!-- Photo Mountain / Sun Landscape Glyphs -->
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M7,16L10,12.5L12,15L14.5,11.5L17,16H7Z" />
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M15,10.5C15,9.95 14.55,9.5 14,9.5C13.45,9.5 13,9.95 13,10.5C13,11.05 13.45,11.5 14,11.5C14.55,11.5 15,11.05 15,10.5Z" />
+</vector>

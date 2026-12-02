@@ -1,0 +1,33 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <!-- Reels Gradient Clapper Shell -->
+    <path
+        android:pathData="M18,3H6C4.34,3 3,4.34 3,6V18C3,19.66 4.34,21 6,21H18C19.66,21 21,19.66 21,18V6C21,4.34 19.66,3 18,3Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:startX="3"
+                android:startY="21"
+                android:endX="21"
+                android:endY="3"
+                android:type="linear">
+                <item android:color="#FFFF007A" android:offset="0.0" />
+                <item android:color="#FF7928CA" android:offset="1.0" />
+            </gradient>
+        </aapt:attr>
+    </path>
+    <!-- Clapper Slanted Cuts Top -->
+    <path
+        android:fillColor="#50FFFFFF"
+        android:pathData="M5,7L8,4H9.5L6.5,7H5ZM11,7L14,4H15.5L12.5,7H11ZM17,7L20,4H20.5C20.8,4.3 21,4.6 21,5V5.5L19.5,7H17Z" />
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M3,7.5H21V8.5H3V7.5Z" />
+    <!-- White Play Triangle -->
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M10,10.5L15.5,14L10,17.5V10.5Z" />
+</vector>

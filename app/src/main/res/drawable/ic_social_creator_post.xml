@@ -1,0 +1,30 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <!-- 3:4 Vertical Card -->
+    <path
+        android:pathData="M17.5,2H6.5C4.57,2 3,3.57 3,5.5V18.5C3,20.43 4.57,22 6.5,22H17.5C19.43,22 21,20.43 21,18.5V5.5C21,3.57 19.43,2 17.5,2Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:startX="3"
+                android:startY="22"
+                android:endX="21"
+                android:endY="2"
+                android:type="linear">
+                <item android:color="#FFFF6E40" android:offset="0.0" />
+                <item android:color="#FFFF3D00" android:offset="1.0" />
+            </gradient>
+        </aapt:attr>
+    </path>
+    <!-- Creator Sparkle Star -->
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M12,6L13.2,9.8L17,11L13.2,12.2L12,16L10.8,12.2L7,11L10.8,9.8L12,6Z" />
+    <!-- 3:4 Frame Preview Border -->
+    <path
+        android:fillColor="#33FFFFFF"
+        android:pathData="M5.5,17H18.5V19H5.5V17Z" />
+</vector>
