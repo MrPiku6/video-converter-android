@@ -23,7 +23,7 @@ An Android **Video & Audio Converter** built with **Kotlin**, **Jetpack Compose 
 - **UI:** Kotlin, Jetpack Compose, Material 3, Compose Navigation
 - **Media Engine:** [`dev.ffmpegkit-maintained:ffmpeg-kit-full-gpl:8.1.7`](https://github.com/ffmpegkit-maintained/ffmpeg-kit)
 - **Persistence & Async:** Room (KSP), DataStore Preferences, Kotlin Coroutines & Flow, Coil (`coil-video`)
-- **Ads (Optional):** Google Mobile Ads SDK (ships with official Google test IDs)
+- **Ad-Free & Offline:** No Google Mobile Ads SDK or tracking; all studio features are unlocked out of the box.
 
 ## Build & Setup
 
@@ -34,7 +34,7 @@ An Android **Video & Audio Converter** built with **Kotlin**, **Jetpack Compose 
    ```
 2. Open the project in **Android Studio** (JDK 21, Android SDK 36, `minSdk = 29`).
 3. Sync Gradle and run the `app` module on an Android 10+ device or emulator.
-4. For your own release builds, replace the Google test AdMob IDs in `app/src/main/AndroidManifest.xml` and `app/src/main/java/com/videoconverter/ads/AdMobManager.kt`, and configure your own signing config or optional R8 optimization in `app/build.gradle.kts`.
+4. For your own release builds, configure your own signing config and optional R8 optimization in `app/build.gradle.kts`.
 
 ## Third-Party Notices
 

@@ -95,9 +95,6 @@ dependencies {
   implementation(libs.kotlinx.coroutines.android)
   implementation(libs.kotlinx.coroutines.core)
 
-  // Google Mobile Ads (AdMob)
-  implementation(libs.play.services.ads)
-
   // FFmpeg Kit with full audio/video codec support
   implementation("dev.ffmpegkit-maintained:ffmpeg-kit-full-gpl:8.1.7")
   implementation("com.arthenica:smart-exception-java:0.2.1")

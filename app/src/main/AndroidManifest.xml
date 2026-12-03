@@ -34,11 +34,6 @@
         android:requestLegacyExternalStorage="true"
         tools:targetApi="36">
 
-        <!-- Google AdMob Production Application ID -->
-        <meta-data
-            android:name="com.google.android.gms.ads.APPLICATION_ID"
-            android:value="ca-app-pub-3940256099942544~3347511713" />
-
         <activity
             android:name="com.videoconverter.MainActivity"
             android:exported="true"

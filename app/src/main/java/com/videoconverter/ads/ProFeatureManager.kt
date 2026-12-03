@@ -189,107 +189,16 @@ enum class ProFeature(
 }
 
 object ProFeatureManager {
-    private val _unlockedFeatures = MutableStateFlow<Set<ProFeature>>(emptySet())
+    private val _unlockedFeatures = MutableStateFlow<Set<ProFeature>>(ProFeature.entries.toSet())
     val unlockedFeatures: StateFlow<Set<ProFeature>> = _unlockedFeatures.asStateFlow()
 
-    fun isUnlocked(feature: ProFeature): Boolean {
-        return _unlockedFeatures.value.contains(feature)
-    }
+    fun isUnlocked(feature: ProFeature): Boolean = true
 
-    fun unlockFeature(feature: ProFeature) {
-        _unlockedFeatures.value = _unlockedFeatures.value + feature
-    }
+    fun unlockFeature(feature: ProFeature) {}
 
-    fun unlockFeatures(features: Collection<ProFeature>) {
-        _unlockedFeatures.value = _unlockedFeatures.value + features
-    }
+    fun unlockFeatures(features: Collection<ProFeature>) {}
 
-    /**
-     * Consumes and resets all unlocked Pro features after 1 conversion starts
-     * (or when starting a new conversion session), so each Rewarded Ad unlock
-     * is valid for 1 conversion only.
-     */
-    fun consumeUnlockedFeatures() {
-        _unlockedFeatures.value = emptySet()
-    }
+    fun consumeUnlockedFeatures() {}
 
-    fun getLockedFeaturesInConfig(config: ConversionConfig): List<ProFeature> {
-        val lockedList = mutableListOf<ProFeature>()
-        val isAudioOnly = config.isAudioExtraction || config.format.isAudioOnly
-
-        if (!isAudioOnly && config.videoCodec != VideoCodec.COPY) {
-            ProFeature.forVideoCodec(config.videoCodec)?.let {
-                if (!isUnlocked(it)) lockedList.add(it)
-            }
-
-            if (config.aspectRatioPreset != AspectRatioPreset.ORIGINAL ||
-                config.forceResolution != ForceResolutionPreset.OFF
-            ) {
-                val activeForce = if (config.forceResolution != ForceResolutionPreset.OFF) {
-                    config.forceResolution
-                } else {
-                    ForceResolutionPreset.defaultForAspectRatio(config.aspectRatioPreset, config.resolution)
-                }
-                ProFeature.forForceResolution(activeForce)?.let {
-                    if (!isUnlocked(it)) lockedList.add(it)
-                }
-                ProFeature.forAspectScaleMode(config.aspectRatioScaleMode)?.let {
-                    if (!isUnlocked(it)) lockedList.add(it)
-                }
-            } else {
-                ProFeature.forResolution(config.resolution)?.let {
-                    if (!isUnlocked(it)) lockedList.add(it)
-                }
-            }
-
-            ProFeature.forFps(config.frameRate)?.let {
-                if (!isUnlocked(it)) lockedList.add(it)
-            }
-
-            ProFeature.forPixelFormat(config.videoPixelFormat)?.let {
-                if (!isUnlocked(it)) lockedList.add(it)
-            }
-
-            if (config.videoCodec == VideoCodec.H264 || config.videoCodec == VideoCodec.H265) {
-                ProFeature.forX264Preset(config.x264Preset)?.let {
-                    if (!isUnlocked(it)) lockedList.add(it)
-                }
-            } else if (config.videoCodec == VideoCodec.VP9 || config.videoCodec == VideoCodec.VP8) {
-                ProFeature.forVpxDeadline(config.vpxDeadline)?.let {
-                    if (!isUnlocked(it)) lockedList.add(it)
-                }
-            }
-        }
-
-        val isMuted = !isAudioOnly && config.audioTrackConfig.removeOriginalAudio
-        if (!isMuted && config.audioCodec != AudioCodec.COPY) {
-            ProFeature.forAudioCodec(config.audioCodec)?.let {
-                if (!isUnlocked(it)) lockedList.add(it)
-            }
-
-            if (!config.audioCodec.isLossless) {
-                ProFeature.forAudioBitrate(config.audioBitrateKbps)?.let {
-                    if (!isUnlocked(it)) lockedList.add(it)
-                }
-            }
-
-            ProFeature.forAudioChannels(config.audioChannelLayout)?.let {
-                if (!isUnlocked(it)) lockedList.add(it)
-            }
-
-            ProFeature.forAudioSampleRate(config.audioSampleRateHz)?.let {
-                if (!isUnlocked(it)) lockedList.add(it)
-            }
-
-            ProFeature.forAudioBitDepth(config.audioBitDepth)?.let {
-                if (!isUnlocked(it)) lockedList.add(it)
-            }
-
-            ProFeature.forNormalizeAudio(config.normalizeAudio)?.let {
-                if (!isUnlocked(it)) lockedList.add(it)
-            }
-        }
-
-        return lockedList.distinct()
-    }
+    fun getLockedFeaturesInConfig(config: ConversionConfig): List<ProFeature> = emptyList()
 }

@@ -13,9 +13,6 @@ object SecurityGuard {
     private const val TAG = "SecurityGuard"
 
     private val REQUIRED_CLASSES = listOf(
-        "com.google.android.gms.ads.MobileAds",
-        "com.google.android.gms.ads.interstitial.InterstitialAd",
-        "com.google.android.gms.ads.rewarded.RewardedAd",
         "com.videoconverter.ads.AdMobManager",
         "com.videoconverter.ads.ProFeatureManager",
         "com.videoconverter.util.NetworkMonitor",
