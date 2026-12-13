@@ -10,7 +10,6 @@ import com.videoconverter.data.model.AudioBitrateMode
 import com.videoconverter.data.model.AudioChannelLayout
 import com.videoconverter.data.model.AudioCodec
 import com.videoconverter.data.model.AudioLanguage
-import com.videoconverter.data.model.AudioMetadataConfig
 import com.videoconverter.data.model.AudioTrackConfig
 import com.videoconverter.data.model.ConversionConfig
 import com.videoconverter.data.model.ConversionTask

@@ -17,3 +17,7 @@ All third-party libraries retain their original copyrights and licenses.
 - **AndroidX & Jetpack Compose** (Core KTX, Activity Compose, Material 3, Navigation, Lifecycle, Room, DataStore) — Apache-2.0
 - **Kotlin Coroutines (`kotlinx-coroutines`)** — Apache-2.0
 - **Coil & Coil Video (`io.coil-kt:coil-compose`, `coil-video`)** — Apache-2.0
+
+## Google Play Services
+
+- **Google Mobile Ads SDK (`com.google.android.gms:play-services-ads`)** — Google APIs Terms of Service (configured with official Google test IDs in this repository)

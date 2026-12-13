@@ -1,20 +1,16 @@
 package com.videoconverter.ui.screens.settings
 
 import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.foundation.BorderStroke
-import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.AspectRatio
 import androidx.compose.material.icons.filled.AutoAwesome
-import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.Crop
 import androidx.compose.material.icons.filled.CropFree
 import androidx.compose.material.icons.filled.CropPortrait
@@ -39,7 +35,6 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -52,7 +47,6 @@ import com.videoconverter.ads.ProFeatureManager
 import com.videoconverter.ui.components.PremiumChip
 import com.videoconverter.ui.components.PremiumBadge
 import com.videoconverter.data.model.*
-import com.videoconverter.engine.FFmpegCommandBuilder
 import com.videoconverter.ui.components.GradientButton
 import com.videoconverter.ui.components.GradientCard
 import com.videoconverter.ui.components.premiumHairlineBrush
@@ -478,266 +472,6 @@ private fun SocialRatioPill(
                 overflow = TextOverflow.Ellipsis
             )
         }
-    }
-}
-
-@Composable
-private fun FramingSegmentedControl(
-    selected: AspectRatioScaleMode,
-    onSelect: (AspectRatioScaleMode) -> Unit
-) {
-    val segmentShape = RoundedCornerShape(14.dp)
-    val modes = remember {
-        listOf(
-            AspectRatioScaleMode.PAD_BLACK,
-            AspectRatioScaleMode.PAD_BLUR,
-            AspectRatioScaleMode.CROP_CENTER,
-            AspectRatioScaleMode.PAD_WHITE,
-            AspectRatioScaleMode.STRETCH
-        )
-    }
-    Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .clip(RoundedCornerShape(18.dp))
-            .background(CardBackground)
-            .border(1.dp, CardBorderColor, RoundedCornerShape(18.dp))
-            .padding(4.dp),
-        horizontalArrangement = Arrangement.spacedBy(4.dp)
-    ) {
-        modes.forEach { mode ->
-            val isModeSelected = selected == mode
-            val (modeIcon, modeAccent) = getFramingModeIcon(mode)
-            Column(
-                modifier = Modifier
-                    .weight(1f)
-                    .clip(segmentShape)
-                    .background(if (isModeSelected) CardBackgroundElevated else Color.Transparent)
-                    .border(
-                        width = 1.dp,
-                        color = if (isModeSelected) modeAccent.copy(alpha = 0.55f) else Color.Transparent,
-                        shape = segmentShape
-                    )
-                    .clickable { onSelect(mode) }
-                    .padding(vertical = 8.dp, horizontal = 2.dp)
-                    .testTag("framing_mode_${mode.name.lowercase()}"),
-                horizontalAlignment = Alignment.CenterHorizontally
-            ) {
-                Icon(
-                    imageVector = modeIcon,
-                    contentDescription = mode.displayName,
-                    tint = modeAccent,
-                    modifier = Modifier.size(16.dp)
-                )
-                Spacer(modifier = Modifier.height(4.dp))
-                Text(
-                    text = mode.shortLabel,
-                    fontSize = 10.sp,
-                    fontWeight = if (isModeSelected) FontWeight.Bold else FontWeight.SemiBold,
-                    color = if (isModeSelected) TextPrimary else TextSecondary,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis
-                )
-            }
-        }
-    }
-}
-
-@Composable
-private fun SocialAspectRatioTile(
-    preset: AspectRatioPreset,
-    visual: SocialPlatformVisual,
-    isSelected: Boolean,
-    onClick: () -> Unit
-) {
-    val frameW = when (preset) {
-        AspectRatioPreset.ORIGINAL -> 30.dp
-        AspectRatioPreset.RATIO_9_16 -> 20.dp
-        AspectRatioPreset.RATIO_16_9 -> 38.dp
-        AspectRatioPreset.RATIO_1_1 -> 26.dp
-        AspectRatioPreset.RATIO_4_5 -> 23.dp
-        AspectRatioPreset.RATIO_4_3 -> 32.dp
-        AspectRatioPreset.RATIO_21_9 -> 44.dp
-        AspectRatioPreset.RATIO_3_4 -> 24.dp
-        AspectRatioPreset.RATIO_2_1 -> 40.dp
-    }
-    val frameH = when (preset) {
-        AspectRatioPreset.ORIGINAL -> 24.dp
-        AspectRatioPreset.RATIO_9_16 -> 34.dp
-        AspectRatioPreset.RATIO_16_9 -> 21.dp
-        AspectRatioPreset.RATIO_1_1 -> 26.dp
-        AspectRatioPreset.RATIO_4_5 -> 29.dp
-        AspectRatioPreset.RATIO_4_3 -> 24.dp
-        AspectRatioPreset.RATIO_21_9 -> 19.dp
-        AspectRatioPreset.RATIO_3_4 -> 30.dp
-        AspectRatioPreset.RATIO_2_1 -> 20.dp
-    }
-
-    Column(
-        modifier = Modifier
-            .width(116.dp)
-            .clip(RoundedCornerShape(16.dp))
-            .background(
-                if (isSelected) {
-                    Brush.verticalGradient(
-                        listOf(
-                            visual.accentColor.copy(alpha = 0.28f),
-                            visual.secondaryColor.copy(alpha = 0.12f),
-                            CardBackgroundElevated
-                        )
-                    )
-                } else {
-                    Brush.verticalGradient(
-                        listOf(CardBackground, CardBackgroundElevated)
-                    )
-                }
-            )
-            .border(
-                border = if (isSelected) {
-                    BorderStroke(
-                        width = 1.6.dp,
-                        brush = Brush.verticalGradient(
-                            listOf(
-                                visual.accentColor,
-                                visual.secondaryColor.copy(alpha = 0.6f)
-                            )
-                        )
-                    )
-                } else {
-                    BorderStroke(1.dp, CardBorderColor)
-                },
-                shape = RoundedCornerShape(16.dp)
-            )
-            .clickable(onClick = onClick)
-            .padding(horizontal = 10.dp, vertical = 10.dp)
-            .testTag("aspect_ratio_tile_${preset.name.lowercase()}"),
-        horizontalAlignment = Alignment.CenterHorizontally
-    ) {
-        // Top Row: SVG Brand Badge + Ratio Pill
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.SpaceBetween,
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            Box(
-                modifier = Modifier
-                    .size(28.dp)
-                    .clip(RoundedCornerShape(8.dp))
-                    .background(
-                        if (isSelected) visual.accentColor.copy(alpha = 0.22f)
-                        else Color.White.copy(alpha = 0.05f)
-                    )
-                    .border(
-                        width = 1.dp,
-                        color = if (isSelected) visual.accentColor.copy(alpha = 0.6f) else Color.White.copy(alpha = 0.1f),
-                        shape = RoundedCornerShape(8.dp)
-                    ),
-                contentAlignment = Alignment.Center
-            ) {
-                PlatformLogoTile(
-                    iconResId = visual.iconResId,
-                    accentColor = visual.accentColor,
-                    contentDescription = visual.platformTitle,
-                    tileSize = 28.dp,
-                    isSelected = isSelected
-                )
-            }
-
-            PremiumBadge(
-                text = visual.ratioBadge,
-                accent = if (isSelected) visual.accentColor else TextPrimary,
-                compact = true
-            )
-        }
-
-        Spacer(modifier = Modifier.height(8.dp))
-
-        // Proportional Visual Frame Box with SVG Graphic
-        Box(
-            modifier = Modifier
-                .fillMaxWidth()
-                .height(38.dp),
-            contentAlignment = Alignment.Center
-        ) {
-            val frameShape = RoundedCornerShape(
-                when (preset) {
-                    AspectRatioPreset.RATIO_9_16 -> 5.dp
-                    AspectRatioPreset.RATIO_16_9, AspectRatioPreset.RATIO_21_9, AspectRatioPreset.RATIO_2_1 -> 3.dp
-                    else -> 4.dp
-                }
-            )
-            Box(
-                modifier = Modifier
-                    .size(width = frameW, height = frameH)
-                    .clip(frameShape)
-                    .background(
-                        if (isSelected) {
-                            Brush.verticalGradient(
-                                listOf(
-                                    visual.accentColor.copy(alpha = 0.35f),
-                                    visual.secondaryColor.copy(alpha = 0.15f)
-                                )
-                            )
-                        } else {
-                            Brush.verticalGradient(
-                                listOf(
-                                    visual.accentColor.copy(alpha = 0.12f),
-                                    Color.White.copy(alpha = 0.03f)
-                                )
-                            )
-                        }
-                    )
-                    .border(
-                        width = if (isSelected) 1.5.dp else 1.dp,
-                        color = if (isSelected) visual.accentColor else visual.accentColor.copy(alpha = 0.35f),
-                        shape = frameShape
-                    ),
-                contentAlignment = Alignment.Center
-            ) {
-                if (isSelected) {
-                    Box(
-                        modifier = Modifier
-                            .size(14.dp)
-                            .clip(CircleShape)
-                            .background(visual.accentColor),
-                        contentAlignment = Alignment.Center
-                    ) {
-                        Icon(
-                            imageVector = Icons.Default.Check,
-                            contentDescription = null,
-                            tint = Color.White,
-                            modifier = Modifier.size(9.dp)
-                        )
-                    }
-                } else {
-                    PlatformLogoTile(
-                        iconResId = visual.iconResId,
-                        accentColor = visual.accentColor,
-                        contentDescription = null,
-                        tileSize = minOf(frameW, frameH) * 0.55f
-                    )
-                }
-            }
-        }
-
-        Spacer(modifier = Modifier.height(7.dp))
-
-        Text(
-            text = visual.platformTitle,
-            fontSize = 11.5.sp,
-            fontWeight = if (isSelected) FontWeight.Bold else FontWeight.SemiBold,
-            color = if (isSelected) Color.White else TextPrimary,
-            maxLines = 1,
-            overflow = TextOverflow.Ellipsis
-        )
-        Spacer(modifier = Modifier.height(1.dp))
-        Text(
-            text = visual.platformSubtitle,
-            fontSize = 9.5.sp,
-            color = if (isSelected) visual.accentColor else TextSecondary,
-            maxLines = 1,
-            overflow = TextOverflow.Ellipsis
-        )
     }
 }
 

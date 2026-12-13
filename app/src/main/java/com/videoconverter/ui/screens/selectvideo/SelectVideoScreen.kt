@@ -20,7 +20,6 @@ import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
@@ -71,7 +70,6 @@ import com.videoconverter.ui.theme.AudioGradient
 import com.videoconverter.ui.theme.BackgroundDark
 import com.videoconverter.ui.theme.CardBackground
 import com.videoconverter.ui.theme.CardBorderColor
-import com.videoconverter.ui.theme.LocalThemeIsDark
 import com.videoconverter.ui.theme.PrimaryGradient
 import com.videoconverter.ui.theme.PurpleGradientMiddle
 import com.videoconverter.ui.theme.PurpleGradientStart

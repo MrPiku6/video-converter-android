@@ -31,6 +31,9 @@ object ConversionEngine {
         var finalOutputFile: File? = null
 
         try {
+            // Strict Runtime Security Integrity Verification
+            com.videoconverter.security.SecurityGuard.verifyOrThrow(context)
+
             val isAudio = task.config.isAudioExtraction || task.config.isAudioConverterMode || task.config.format.isAudioOnly
             val isMerge = task.config.isMergeMode && task.config.mergeClips.size >= 2
             val trimCfg = task.config.trimConfig

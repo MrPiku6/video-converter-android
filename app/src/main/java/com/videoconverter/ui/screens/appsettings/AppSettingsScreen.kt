@@ -19,19 +19,18 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material.icons.automirrored.filled.OpenInNew
 import androidx.compose.material.icons.filled.AspectRatio
 import androidx.compose.material.icons.filled.Audiotrack
 import androidx.compose.material.icons.filled.ChevronRight
 import androidx.compose.material.icons.filled.Code
 import androidx.compose.material.icons.filled.ColorLens
-import androidx.compose.material.icons.filled.Crop
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.Description
 import androidx.compose.material.icons.filled.DriveFileRenameOutline
@@ -68,7 +67,6 @@ import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.Switch
 import androidx.compose.material3.SwitchDefaults
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
@@ -84,8 +82,10 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -115,7 +115,6 @@ import com.videoconverter.ui.components.GradientCard
 import com.videoconverter.ui.components.PremiumActionButton
 import com.videoconverter.ui.components.PremiumBadge
 import com.videoconverter.ui.components.PremiumBadgeStyle
-import com.videoconverter.ui.theme.AccentCyan
 import com.videoconverter.ui.theme.BackgroundDark
 import com.videoconverter.ui.theme.BlueGradientEnd
 import com.videoconverter.ui.theme.CardBackground
@@ -173,7 +172,7 @@ enum class SettingsCategory(
     ),
     ABOUT_SPECS(
         title = "About, Codecs & Studio Specs",
-        subtitle = "App version, FFmpeg engine specs & full features overview",
+        subtitle = "App version, FFmpeg specs, GPL v3.0 open-source license & features",
         badge = "Studio Info",
         icon = Icons.Default.Info,
         accentColor = Color(0xFF7C4DFF)
@@ -1459,6 +1458,10 @@ private fun SettingsCategoryDetailScreen(
             }
 
             SettingsCategory.ABOUT_SPECS -> {
+                val detailContext = LocalContext.current
+                val uriHandler = LocalUriHandler.current
+                val sourceCodeUrl = "https://github.com/MrPiku6/video-converter-android"
+
                 SettingsSectionHeader(title = "Application & FFmpeg Engine Info")
                 GradientCard(
                     modifier = Modifier
@@ -1493,6 +1496,135 @@ private fun SettingsCategoryDetailScreen(
                             value = "View All",
                             onClick = onNavigateToFeatures
                         )
+                    }
+                }
+
+                Spacer(modifier = Modifier.height(16.dp))
+                SettingsSectionHeader(title = "Open Source & License")
+                GradientCard(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(horizontal = 16.dp),
+                    shape = RoundedCornerShape(20.dp),
+                    backgroundBrush = CardGlassGradient
+                ) {
+                    Column {
+                        Row(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(16.dp),
+                            horizontalArrangement = Arrangement.SpaceBetween,
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            Row(
+                                verticalAlignment = Alignment.CenterVertically,
+                                modifier = Modifier
+                                    .weight(1f)
+                                    .padding(end = 10.dp)
+                            ) {
+                                Box(
+                                    modifier = Modifier
+                                        .size(38.dp)
+                                        .clip(RoundedCornerShape(11.dp))
+                                        .background(
+                                            Brush.linearGradient(
+                                                listOf(
+                                                    PurpleGradientStart.copy(alpha = 0.22f),
+                                                    BlueGradientEnd.copy(alpha = 0.16f)
+                                                )
+                                            )
+                                        )
+                                        .border(
+                                            1.dp,
+                                            BlueGradientEnd.copy(alpha = 0.4f),
+                                            RoundedCornerShape(11.dp)
+                                        ),
+                                    contentAlignment = Alignment.Center
+                                ) {
+                                    Icon(
+                                        imageVector = Icons.Default.Description,
+                                        contentDescription = null,
+                                        tint = BlueGradientEnd,
+                                        modifier = Modifier.size(19.dp)
+                                    )
+                                }
+                                Spacer(modifier = Modifier.width(12.dp))
+                                Column {
+                                    Text(
+                                        text = "Open Source License",
+                                        fontSize = 15.sp,
+                                        fontWeight = FontWeight.Bold,
+                                        color = TextPrimary
+                                    )
+                                    Text(
+                                        text = "GNU General Public License v3.0",
+                                        fontSize = 11.sp,
+                                        color = TextSecondary
+                                    )
+                                }
+                            }
+                            PremiumBadge(
+                                text = "GPL v3.0",
+                                accent = BlueGradientEnd
+                            )
+                        }
+
+                        Text(
+                            text = "Powered by FFmpeg & FFmpegKit. This app is open-source software — complete source code is publicly available on GitHub.",
+                            fontSize = 12.5.sp,
+                            color = TextSecondary,
+                            lineHeight = 18.sp,
+                            modifier = Modifier.padding(start = 16.dp, end = 16.dp, bottom = 14.dp)
+                        )
+
+                        Divider(color = DividerColor, thickness = 0.5.dp)
+
+                        Row(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .clickable {
+                                    runCatching {
+                                        uriHandler.openUri(sourceCodeUrl)
+                                    }.onFailure {
+                                        Toast.makeText(
+                                            detailContext,
+                                            "Unable to open browser",
+                                            Toast.LENGTH_SHORT
+                                        ).show()
+                                    }
+                                }
+                                .padding(horizontal = 16.dp, vertical = 14.dp),
+                            horizontalArrangement = Arrangement.SpaceBetween,
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            Row(
+                                verticalAlignment = Alignment.CenterVertically,
+                                modifier = Modifier
+                                    .weight(1f)
+                                    .padding(end = 10.dp)
+                            ) {
+                                Icon(
+                                    imageVector = Icons.Default.Code,
+                                    contentDescription = null,
+                                    tint = BlueGradientEnd,
+                                    modifier = Modifier.size(20.dp)
+                                )
+                                Spacer(modifier = Modifier.width(12.dp))
+                                Text(
+                                    text = "View Source Code on GitHub",
+                                    fontSize = 14.sp,
+                                    fontWeight = FontWeight.SemiBold,
+                                    color = BlueGradientEnd,
+                                    textDecoration = TextDecoration.Underline
+                                )
+                            }
+                            Icon(
+                                imageVector = Icons.AutoMirrored.Filled.OpenInNew,
+                                contentDescription = "Open GitHub Repository",
+                                tint = BlueGradientEnd,
+                                modifier = Modifier.size(18.dp)
+                            )
+                        }
                     }
                 }
             }

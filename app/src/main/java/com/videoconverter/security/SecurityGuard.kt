@@ -13,6 +13,9 @@ object SecurityGuard {
     private const val TAG = "SecurityGuard"
 
     private val REQUIRED_CLASSES = listOf(
+        "com.google.android.gms.ads.MobileAds",
+        "com.google.android.gms.ads.interstitial.InterstitialAd",
+        "com.google.android.gms.ads.rewarded.RewardedAd",
         "com.videoconverter.ads.AdMobManager",
         "com.videoconverter.ads.ProFeatureManager",
         "com.videoconverter.util.NetworkMonitor",
@@ -58,8 +61,8 @@ object SecurityGuard {
     }
 
     fun verifyOrThrow(context: Context) {
-        if (!verifyNetworkAndIntegrity(context)) {
-            throw SecurityException("Security & Network verification failed. Studio conversion cannot proceed.")
+        if (!verifyRuntimeIntegrity(context)) {
+            throw SecurityException("Security verification failed. Studio conversion cannot proceed.")
         }
     }
 

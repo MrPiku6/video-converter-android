@@ -50,7 +50,14 @@ class AudioConverterViewModel(application: Application) : AndroidViewModel(appli
     )
     val config: StateFlow<ConversionConfig> = _config.asStateFlow()
 
+    private var initializedKey: String? = null
+
     fun init(item: VideoItem) {
+        val targetKey = "${item.uri}|${item.path}"
+        if (initializedKey == targetKey && _sourceItem.value != null) {
+            return
+        }
+        initializedKey = targetKey
         com.videoconverter.ads.ProFeatureManager.consumeUnlockedFeatures()
         _sourceItem.value = item
         viewModelScope.launch {

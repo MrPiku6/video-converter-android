@@ -26,3 +26,5 @@ captures/
 *.hprof
 .DS_Store
 Thumbs.db
+.kotlin/
+debug.keystore

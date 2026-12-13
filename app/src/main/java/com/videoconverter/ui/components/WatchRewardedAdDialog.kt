@@ -1,6 +1,7 @@
 package com.videoconverter.ui.components
 
 import android.app.Activity
+import android.widget.Toast
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
@@ -21,11 +22,18 @@ import androidx.compose.material.icons.rounded.PlayCircle
 import androidx.compose.material.icons.rounded.Stars
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -41,7 +49,6 @@ import com.videoconverter.ads.AdMobManager
 import com.videoconverter.ads.ProFeature
 import com.videoconverter.ads.ProFeatureManager
 import com.videoconverter.ui.theme.AccentCyan
-import com.videoconverter.ui.theme.AccentGreen
 import com.videoconverter.ui.theme.PrimaryGradient
 import com.videoconverter.ui.theme.PurpleGradientStart
 
@@ -51,15 +58,55 @@ fun WatchRewardedAdDialog(
     onUnlocked: () -> Unit,
     onDismiss: () -> Unit
 ) {
-    if (features.isEmpty()) {
-        onUnlocked()
-        return
+    var isHandlingAd by remember { mutableStateOf(false) }
+    var resultDispatched by remember { mutableStateOf(false) }
+
+    val dispatchUnlockOnce: () -> Unit = {
+        if (!resultDispatched) {
+            resultDispatched = true
+            isHandlingAd = false
+            ProFeatureManager.unlockFeatures(features)
+            onUnlocked()
+        }
+    }
+
+    val dispatchDismissOnce: () -> Unit = {
+        if (!resultDispatched) {
+            resultDispatched = true
+            isHandlingAd = false
+            AdMobManager.cancelPendingRewardedRequest()
+            onDismiss()
+        }
     }
 
     val context = LocalContext.current
+    var activeToast by remember { mutableStateOf<Toast?>(null) }
+
+    val showToast: (String) -> Unit = { message ->
+        activeToast?.cancel()
+        activeToast = Toast.makeText(context, message, Toast.LENGTH_LONG).also { it.show() }
+    }
+
+    if (features.isEmpty()) {
+        LaunchedEffect(Unit) {
+            dispatchUnlockOnce()
+        }
+        return
+    }
+
+    LaunchedEffect(Unit) {
+        AdMobManager.loadRewarded(context)
+    }
+
+    DisposableEffect(Unit) {
+        onDispose {
+            AdMobManager.cancelPendingRewardedRequest()
+        }
+    }
+
     val primaryFeature = features.first()
 
-    Dialog(onDismissRequest = onDismiss) {
+    Dialog(onDismissRequest = { if (!resultDispatched) dispatchDismissOnce() }) {
         Surface(
             modifier = Modifier
                 .fillMaxWidth()
@@ -172,26 +219,31 @@ fun WatchRewardedAdDialog(
 
                 // Primary Button: Watch Ad
                 Button(
+                    enabled = !isHandlingAd,
                     onClick = {
+                        if (isHandlingAd || resultDispatched) return@Button
+                        isHandlingAd = true
                         val activity = context as? Activity
                         if (activity != null) {
                             AdMobManager.showRewardedAd(
                                 activity = activity,
                                 onRewardEarned = {
-                                    ProFeatureManager.unlockFeatures(features)
-                                    onUnlocked()
+                                    dispatchUnlockOnce()
                                 },
                                 onDismissed = {
-                                    if (features.all { ProFeatureManager.isUnlocked(it) }) {
-                                        onUnlocked()
-                                    } else {
-                                        onDismiss()
-                                    }
+                                    dispatchDismissOnce()
+                                },
+                                onNoInternet = {
+                                    isHandlingAd = false
+                                    showToast("No internet connection. Please turn on Mobile Data or Wi-Fi to watch an ad.")
+                                },
+                                onAdUnavailable = {
+                                    isHandlingAd = false
+                                    showToast("Ad is not available right now. Please try again in a moment.")
                                 }
                             )
                         } else {
-                            ProFeatureManager.unlockFeatures(features)
-                            onUnlocked()
+                            dispatchUnlockOnce()
                         }
                     },
                     modifier = Modifier
@@ -199,28 +251,49 @@ fun WatchRewardedAdDialog(
                         .height(50.dp)
                         .clip(RoundedCornerShape(14.dp))
                         .background(PrimaryGradient),
-                    colors = ButtonDefaults.buttonColors(containerColor = Color.Transparent),
+                    colors = ButtonDefaults.buttonColors(
+                        containerColor = Color.Transparent,
+                        disabledContainerColor = Color.Transparent,
+                        disabledContentColor = Color.White
+                    ),
                     shape = RoundedCornerShape(14.dp)
                 ) {
                     Row(
                         verticalAlignment = Alignment.CenterVertically,
                         horizontalArrangement = Arrangement.Center
                     ) {
-                        Icon(
-                            imageVector = Icons.Rounded.PlayCircle,
-                            contentDescription = null,
-                            tint = Color.White,
-                            modifier = Modifier.size(20.dp)
-                        )
-                        Spacer(modifier = Modifier.width(8.dp))
-                        Text(
-                            text = "Watch Ad to Unlock",
-                            fontWeight = FontWeight.Bold,
-                            fontSize = 14.5.sp,
-                            color = Color.White,
-                            maxLines = 1,
-                            softWrap = false
-                        )
+                        if (isHandlingAd) {
+                            CircularProgressIndicator(
+                                modifier = Modifier.size(18.dp),
+                                color = Color.White,
+                                strokeWidth = 2.dp
+                            )
+                            Spacer(modifier = Modifier.width(8.dp))
+                            Text(
+                                text = "Loading Ad...",
+                                fontWeight = FontWeight.Bold,
+                                fontSize = 14.5.sp,
+                                color = Color.White,
+                                maxLines = 1,
+                                softWrap = false
+                            )
+                        } else {
+                            Icon(
+                                imageVector = Icons.Rounded.PlayCircle,
+                                contentDescription = null,
+                                tint = Color.White,
+                                modifier = Modifier.size(20.dp)
+                            )
+                            Spacer(modifier = Modifier.width(8.dp))
+                            Text(
+                                text = "Watch Ad to Unlock",
+                                fontWeight = FontWeight.Bold,
+                                fontSize = 14.5.sp,
+                                color = Color.White,
+                                maxLines = 1,
+                                softWrap = false
+                            )
+                        }
                     }
                 }
 
@@ -228,7 +301,8 @@ fun WatchRewardedAdDialog(
 
                 // Secondary Cancel Button
                 OutlinedButton(
-                    onClick = onDismiss,
+                    enabled = !resultDispatched,
+                    onClick = { dispatchDismissOnce() },
                     modifier = Modifier
                         .fillMaxWidth()
                         .height(44.dp),

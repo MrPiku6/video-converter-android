@@ -165,14 +165,6 @@ fun SplashScreen(
         isVisible = true
         // Allow user to experience the premium animated splash for 1.9 seconds
         delay(1900L)
-        var extraWaitMs = 0L
-        while (!com.videoconverter.ads.AdMobManager.isInterstitialReady() &&
-            com.videoconverter.ads.AdMobManager.isInterstitialCurrentlyLoading() &&
-            extraWaitMs < 1800L
-        ) {
-            delay(200L)
-            extraWaitMs += 200L
-        }
         onSplashFinished()
     }
 

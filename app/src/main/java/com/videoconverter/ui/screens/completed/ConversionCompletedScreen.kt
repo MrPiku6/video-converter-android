@@ -61,13 +61,10 @@ import com.videoconverter.ui.components.GradientButton
 import com.videoconverter.ui.components.GradientCard
 import com.videoconverter.ui.components.VideoThumbnail
 import com.videoconverter.ui.theme.AccentCyan
-import com.videoconverter.ui.theme.AccentGreen
 import com.videoconverter.ui.theme.BackgroundDark
-import com.videoconverter.ui.theme.CardBackground
 import com.videoconverter.ui.theme.CardBackgroundElevated
 import com.videoconverter.ui.theme.CardBorderColor
 import com.videoconverter.ui.theme.PrimaryGradient
-import com.videoconverter.ui.theme.PurpleGradientStart
 import com.videoconverter.ui.theme.TextPrimary
 import com.videoconverter.ui.theme.TextSecondary
 import com.videoconverter.util.FileUtils

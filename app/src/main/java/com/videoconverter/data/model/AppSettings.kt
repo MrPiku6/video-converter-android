@@ -77,5 +77,5 @@ data class AppSettings(
 
     // 6. About & Engine Info
     val ffmpegVersion: String = "Studio Core",
-    val appVersion: String = "v2.0.6"
+    val appVersion: String = "v2.0.7"
 )

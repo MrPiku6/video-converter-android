@@ -19,7 +19,6 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
@@ -49,9 +48,7 @@ import androidx.compose.material.icons.filled.GraphicEq
 import androidx.compose.material.icons.filled.HighQuality
 import androidx.compose.material.icons.filled.Image
 import androidx.compose.material.icons.filled.Memory
-import androidx.compose.material.icons.filled.MusicNote
 import androidx.compose.material.icons.filled.Remove
-import androidx.compose.material.icons.filled.SettingsInputComponent
 import androidx.compose.material.icons.filled.SpeakerGroup
 import androidx.compose.material.icons.filled.Speed
 import androidx.compose.material.icons.filled.Tune
@@ -111,7 +108,6 @@ import com.videoconverter.ui.theme.AccentGold
 import com.videoconverter.ui.theme.AccentGreen
 import com.videoconverter.ui.theme.AudioGradient
 import com.videoconverter.ui.theme.BackgroundDark
-import com.videoconverter.ui.theme.BlueGradientEnd
 import com.videoconverter.ui.theme.CardBackground
 import com.videoconverter.ui.theme.CardBackgroundElevated
 import com.videoconverter.ui.theme.CardBorderColor
@@ -144,7 +140,7 @@ fun AudioConverterScreen(
         pendingUnlockAction = action
     }
 
-    LaunchedEffect(sourceItem) {
+    LaunchedEffect(sourceItem.uri.toString(), sourceItem.path) {
         viewModel.init(sourceItem)
     }
 

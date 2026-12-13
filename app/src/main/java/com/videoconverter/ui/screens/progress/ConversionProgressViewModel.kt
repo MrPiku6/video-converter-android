@@ -2,7 +2,6 @@ package com.videoconverter.ui.screens.progress
 
 import android.app.Application
 import androidx.lifecycle.AndroidViewModel
-import com.videoconverter.data.model.ConversionStatus
 import com.videoconverter.data.model.ConversionTask
 import com.videoconverter.data.repository.ConversionRepository
 import kotlinx.coroutines.flow.StateFlow

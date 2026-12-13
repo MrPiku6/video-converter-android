@@ -5,12 +5,15 @@ import androidx.compose.animation.AnimatedContentTransitionScope
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
@@ -22,7 +25,9 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.navArgument
+import com.videoconverter.ads.AdMobManager
 import com.videoconverter.data.model.VideoItem
+import com.videoconverter.ui.components.AdaptiveBannerAdBar
 import com.videoconverter.ui.screens.appsettings.AppSettingsScreen
 import com.videoconverter.ui.screens.audioconverter.AudioConverterScreen
 import com.videoconverter.ui.screens.completed.ConversionCompletedScreen
@@ -47,6 +52,7 @@ fun NavGraph(
     val context = LocalContext.current
     val navBackStackEntry by navController.currentBackStackEntryAsState()
     val currentRoute = navBackStackEntry?.destination?.route
+    val isMobileAdsInitialized by AdMobManager.isSdkInitialized.collectAsState()
 
     val bottomBarRoutes = listOf(
         Screen.Home.route,
@@ -54,38 +60,54 @@ fun NavGraph(
         Screen.History.route,
         Screen.Settings.route
     )
+    val bannerRoutes = bottomBarRoutes + listOf(
+        Screen.ConversionProgress.route,
+        Screen.ConversionCompleted.route,
+        Screen.FeaturesOverview.route
+    )
     val shouldShowBottomBar = currentRoute in bottomBarRoutes
+    val shouldShowBannerAd = currentRoute in bannerRoutes
 
     Scaffold(
         modifier = modifier.fillMaxSize(),
         contentWindowInsets = WindowInsets.navigationBars,
         bottomBar = {
-            if (shouldShowBottomBar) {
-                BottomNavBar(
-                    currentRoute = currentRoute,
-                    onNavigate = { route ->
-                        if (route == Screen.Home.route) {
-                            val popped = navController.popBackStack(Screen.Home.route, inclusive = false)
-                            if (!popped) {
-                                navController.navigate(Screen.Home.route) {
-                                    popUpTo(navController.graph.findStartDestination().id) {
-                                        saveState = true
-                                    }
-                                    launchSingleTop = true
-                                    restoreState = true
-                                }
-                            }
-                        } else {
-                            navController.navigate(route) {
-                                popUpTo(navController.graph.findStartDestination().id) {
-                                    saveState = true
-                                }
-                                launchSingleTop = true
-                                restoreState = true
-                            }
-                        }
+            if (shouldShowBottomBar || shouldShowBannerAd) {
+                Column(modifier = Modifier.fillMaxWidth()) {
+                    if (shouldShowBannerAd) {
+                        AdaptiveBannerAdBar(
+                            isMobileAdsInitialized = isMobileAdsInitialized,
+                            applyNavigationBarsPadding = !shouldShowBottomBar
+                        )
                     }
-                )
+                    if (shouldShowBottomBar) {
+                        BottomNavBar(
+                            currentRoute = currentRoute,
+                            onNavigate = { route ->
+                                if (route == Screen.Home.route) {
+                                    val popped = navController.popBackStack(Screen.Home.route, inclusive = false)
+                                    if (!popped) {
+                                        navController.navigate(Screen.Home.route) {
+                                            popUpTo(navController.graph.findStartDestination().id) {
+                                                saveState = true
+                                            }
+                                            launchSingleTop = true
+                                            restoreState = true
+                                        }
+                                    }
+                                } else {
+                                    navController.navigate(route) {
+                                        popUpTo(navController.graph.findStartDestination().id) {
+                                            saveState = true
+                                        }
+                                        launchSingleTop = true
+                                        restoreState = true
+                                    }
+                                }
+                            }
+                        )
+                    }
+                }
             }
         }
     ) { innerPadding ->
@@ -133,9 +155,6 @@ fun NavGraph(
                                 inclusive = true
                             }
                             launchSingleTop = true
-                        }
-                        (context as? android.app.Activity)?.let { activity ->
-                            com.videoconverter.ads.AdMobManager.showInterstitialAfterSplash(activity)
                         }
                     }
                 )
@@ -272,7 +291,7 @@ fun NavGraph(
                             popUpTo(Screen.Home.route)
                         }
                         (context as? android.app.Activity)?.let { activity ->
-                            com.videoconverter.ads.AdMobManager.showInterstitialAd(activity)
+                            AdMobManager.showInterstitialAd(activity)
                         }
                     }
                 )
@@ -301,18 +320,20 @@ fun NavGraph(
                 val pathStr = URLDecoder.decode(encodedPath, "UTF-8")
                 val nameStr = URLDecoder.decode(encodedName, "UTF-8")
 
-                val mediaItem = VideoItem(
-                    id = System.currentTimeMillis(),
-                    uri = Uri.parse(uriStr),
-                    path = pathStr,
-                    displayName = nameStr,
-                    durationMs = durationMs,
-                    sizeBytes = sizeBytes,
-                    width = 0,
-                    height = 0,
-                    dateModified = System.currentTimeMillis(),
-                    mimeType = "audio/mpeg"
-                )
+                val mediaItem = remember(uriStr, pathStr, nameStr, durationMs, sizeBytes) {
+                    VideoItem(
+                        id = uriStr.hashCode().toLong(),
+                        uri = Uri.parse(uriStr),
+                        path = pathStr,
+                        displayName = nameStr,
+                        durationMs = durationMs,
+                        sizeBytes = sizeBytes,
+                        width = 0,
+                        height = 0,
+                        dateModified = 0L,
+                        mimeType = "audio/mpeg"
+                    )
+                }
 
                 AudioConverterScreen(
                     sourceItem = mediaItem,
@@ -322,7 +343,7 @@ fun NavGraph(
                             popUpTo(Screen.Home.route)
                         }
                         (context as? android.app.Activity)?.let { activity ->
-                            com.videoconverter.ads.AdMobManager.showInterstitialAd(activity)
+                            AdMobManager.showInterstitialAd(activity)
                         }
                     }
                 )
@@ -377,7 +398,7 @@ fun NavGraph(
                             popUpTo(Screen.Home.route)
                         }
                         (context as? android.app.Activity)?.let { activity ->
-                            com.videoconverter.ads.AdMobManager.showInterstitialAd(activity)
+                            AdMobManager.showInterstitialAd(activity)
                         }
                     }
                 )
@@ -393,7 +414,7 @@ fun NavGraph(
                             popUpTo(Screen.Home.route)
                         }
                         (context as? android.app.Activity)?.let { activity ->
-                            com.videoconverter.ads.AdMobManager.showInterstitialAd(activity)
+                            AdMobManager.showInterstitialAd(activity)
                         }
                     }
                 )

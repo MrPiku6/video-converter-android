@@ -2,8 +2,6 @@ package com.videoconverter.ui.screens.queue
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -47,7 +45,6 @@ import com.videoconverter.ui.components.GradientCard
 import com.videoconverter.ui.components.VideoThumbnail
 import com.videoconverter.ui.theme.AccentRed
 import com.videoconverter.ui.theme.BackgroundDark
-import com.videoconverter.ui.theme.CardBackground
 import com.videoconverter.ui.theme.CardBackgroundElevated
 import com.videoconverter.ui.theme.PurpleGradientMiddle
 import com.videoconverter.ui.theme.PurpleGradientStart
