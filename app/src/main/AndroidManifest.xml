@@ -15,10 +15,12 @@
         android:maxSdkVersion="28"
         tools:ignore="ScopedStorage" />
 
-    <!-- Notifications and Foreground Service for background conversions -->
+    <!-- Notifications and Foreground Service for background conversions.
+         On-device media transcoding must use the "mediaProcessing" FGS type
+         (Play Console: Foreground service permissions > Media processing > Media transcoding). -->
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
-    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PROCESSING" />
     <uses-permission android:name="android.permission.WAKE_LOCK" />
 
     <application
@@ -63,12 +65,12 @@
             </intent-filter>
         </activity>
 
-        <!-- Foreground Service for ongoing FFmpeg conversions -->
+        <!-- Foreground Service for ongoing FFmpeg conversions (media transcoding) -->
         <service
             android:name="com.videoconverter.service.ConversionForegroundService"
             android:enabled="true"
             android:exported="false"
-            android:foregroundServiceType="dataSync" />
+            android:foregroundServiceType="mediaProcessing" />
 
         <!-- FileProvider for secure output video/audio sharing -->
         <provider

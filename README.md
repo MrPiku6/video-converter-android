@@ -4,7 +4,7 @@
 [![Platform](https://img.shields.io/badge/Platform-Android%2010%2B%20(API%2029%2B)-3DDC84.svg?logo=android&logoColor=white)](https://developer.android.com/)
 [![Kotlin](https://img.shields.io/badge/Kotlin-Jetpack%20Compose-7F52FF.svg?logo=kotlin&logoColor=white)](https://kotlinlang.org/)
 [![FFmpegKit](https://img.shields.io/badge/FFmpegKit-8.1.7%20(Full%20GPL)-007808.svg)](https://github.com/ffmpegkit-maintained/ffmpeg-kit)
-[![Version](https://img.shields.io/badge/Version-2.0.7-7C4DFF.svg)](./app/build.gradle.kts)
+[![Version](https://img.shields.io/badge/Version-2.0.9-7C4DFF.svg)](./app/build.gradle.kts)
 
 [![Get it on Google Play](https://img.shields.io/badge/Get_it_on-Google_Play-01875F?style=for-the-badge&labelColor=1F1F1F&logo=google-play&logoColor=3DDC84)](https://play.google.com/store/apps/details?id=com.pro.videoconverter)
 

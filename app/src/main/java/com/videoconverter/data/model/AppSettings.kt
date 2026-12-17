@@ -1,5 +1,7 @@
 package com.videoconverter.data.model
 
+import com.example.BuildConfig
+
 enum class AppTheme(val displayName: String, val description: String) {
     DARK("Dark Studio (Default)", "Deep OLED-friendly studio dark interface"),
     LIGHT("Light Mode", "High-contrast daylight theme"),
@@ -77,5 +79,6 @@ data class AppSettings(
 
     // 6. About & Engine Info
     val ffmpegVersion: String = "Studio Core",
-    val appVersion: String = "v2.0.7"
+    // Always follows versionName from app/build.gradle.kts, so it can't go out of sync again
+    val appVersion: String = "v${BuildConfig.VERSION_NAME}"
 )
