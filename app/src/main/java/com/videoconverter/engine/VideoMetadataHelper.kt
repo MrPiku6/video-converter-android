@@ -24,8 +24,8 @@ data class DetectedAudioTrack(
 ) {
     val codecShortName: String
         get() = when {
-            mimeType.contains("eac3", ignoreCase = true) || mimeType.contains("ec-3", ignoreCase = true) -> "E-AC3 (DD+)"
-            mimeType.contains("ac3", ignoreCase = true) || mimeType.contains("ac-3", ignoreCase = true) -> "AC3 (Dolby)"
+            mimeType.contains("eac3", ignoreCase = true) || mimeType.contains("ec-3", ignoreCase = true) -> "E-AC-3"
+            mimeType.contains("ac3", ignoreCase = true) || mimeType.contains("ac-3", ignoreCase = true) -> "AC-3"
             mimeType.contains("truehd", ignoreCase = true) -> "TrueHD"
             mimeType.contains("dts", ignoreCase = true) -> "DTS"
             mimeType.contains("flac", ignoreCase = true) -> "FLAC"

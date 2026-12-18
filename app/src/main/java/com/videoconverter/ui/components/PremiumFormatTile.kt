@@ -68,19 +68,19 @@ fun PremiumFormatTile(
     val badgeLabel = when (format) {
         OutputFormat.MP4 -> "UNIVERSAL"
         OutputFormat.MKV -> "MULTI-TRACK"
-        OutputFormat.MOV -> "APPLE PRO"
+        OutputFormat.MOV -> "MOV VIDEO"
         OutputFormat.AVI -> "CLASSIC"
         OutputFormat.WEBM -> "WEB HD"
         OutputFormat.MP3 -> "UNIVERSAL"
-        OutputFormat.M4A -> "APPLE AAC"
+        OutputFormat.M4A -> "AAC / ALAC"
         OutputFormat.AAC -> "7.1CH READY"
         OutputFormat.FLAC -> "LOSSLESS"
         OutputFormat.WAV -> "UNCOMPRESSED"
         OutputFormat.AIFF -> "STUDIO PCM"
         OutputFormat.OPUS -> "ULTRA HI-FI"
         OutputFormat.OGG -> "7.1 VORBIS"
-        OutputFormat.AC3 -> "DOLBY 5.1"
-        OutputFormat.EAC3 -> "DOLBY+ 7.1"
+        OutputFormat.AC3 -> "AC-3 5.1"
+        OutputFormat.EAC3 -> "E-AC-3 7.1"
         OutputFormat.WMA -> "WINDOWS"
     }
 

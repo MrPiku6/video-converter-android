@@ -10,20 +10,20 @@ enum class OutputFormat(
 ) {
     MP4("mp4", "MP4", "video/mp4", isAudioOnly = false, badgeLabel = "Universal", description = "Best compatibility across all devices"),
     MKV("mkv", "MKV", "video/x-matroska", isAudioOnly = false, badgeLabel = "Multi-Track", description = "Supports all codecs, audio & subtitle tracks"),
-    MOV("mov", "MOV", "video/quicktime", isAudioOnly = false, badgeLabel = "Apple Pro", description = "QuickTime container for high-grade editing"),
+    MOV("mov", "MOV", "video/quicktime", isAudioOnly = false, badgeLabel = "MOV Video", description = "QuickTime container for high-grade editing"),
     WEBM("webm", "WebM", "video/webm", isAudioOnly = false, badgeLabel = "Web HD", description = "Optimized for modern web streaming (VP9/AV1/Opus)"),
     AVI("avi", "AVI", "video/x-msvideo", isAudioOnly = false, badgeLabel = "Legacy", description = "Classic Windows & hardware player format"),
 
     MP3("mp3", "MP3", "audio/mpeg", isAudioOnly = true, badgeLabel = "Universal", description = "Universal audio player compatibility"),
-    M4A("m4a", "M4A", "audio/mp4", isAudioOnly = true, badgeLabel = "AAC / ALAC", description = "Apple & Android high-efficiency container"),
+    M4A("m4a", "M4A", "audio/mp4", isAudioOnly = true, badgeLabel = "AAC / ALAC", description = "High-efficiency audio container"),
     AAC("aac", "AAC", "audio/aac", isAudioOnly = true, badgeLabel = "Surround", description = "Advanced Audio Coding up to 7.1 channels"),
     FLAC("flac", "FLAC", "audio/flac", isAudioOnly = true, badgeLabel = "Lossless 7.1", description = "Bit-perfect studio lossless up to 24-bit / 7.1ch"),
     WAV("wav", "WAV", "audio/wav", isAudioOnly = true, badgeLabel = "Uncompressed", description = "Studio PCM master up to 32-bit float / 7.1ch"),
     OPUS("opus", "Opus", "audio/opus", isAudioOnly = true, badgeLabel = "Ultra-Clear", description = "Next-gen codec with up to 7.1 surround"),
     OGG("ogg", "OGG", "audio/ogg", isAudioOnly = true, badgeLabel = "Open Studio", description = "Vorbis / Opus / FLAC open container"),
-    AC3("ac3", "AC3", "audio/ac3", isAudioOnly = true, badgeLabel = "Dolby 5.1", description = "Dolby Digital cinema surround up to 5.1ch"),
-    EAC3("eac3", "E-AC3", "audio/eac3", isAudioOnly = true, badgeLabel = "Dolby+ 7.1", description = "Dolby Digital Plus home theater up to 7.1ch"),
-    AIFF("aiff", "AIFF", "audio/x-aiff", isAudioOnly = true, badgeLabel = "Apple PCM", description = "Uncompressed studio master audio"),
+    AC3("ac3", "AC3", "audio/ac3", isAudioOnly = true, badgeLabel = "AC-3 5.1", description = "Surround audio up to 5.1ch"),
+    EAC3("eac3", "E-AC3", "audio/eac3", isAudioOnly = true, badgeLabel = "E-AC-3 7.1", description = "Enhanced surround audio up to 7.1ch"),
+    AIFF("aiff", "AIFF", "audio/x-aiff", isAudioOnly = true, badgeLabel = "PCM Audio", description = "Uncompressed studio master audio"),
     WMA("wma", "WMA", "audio/x-ms-wma", isAudioOnly = true, badgeLabel = "Windows", description = "Windows Media Audio stereo format");
 
     companion object {
@@ -299,9 +299,9 @@ enum class AudioCodec(
     WAV_PCM("pcm_s16le", "PCM Uncompressed (WAV)", isLossless = true, maxChannels = 8, supportsVbr = false, supportsBitDepth = true, badge = "Uncompressed 7.1"),
     AIFF_PCM("pcm_s16be", "PCM Big-Endian (AIFF)", isLossless = true, maxChannels = 8, supportsVbr = false, supportsBitDepth = true, badge = "Master 7.1"),
     VORBIS("libvorbis", "Ogg Vorbis", isLossless = false, maxChannels = 8, supportsVbr = true, supportsBitDepth = false, badge = "Up to 7.1ch"),
-    AC3("ac3", "AC-3 (Dolby Digital)", isLossless = false, maxChannels = 6, supportsVbr = false, supportsBitDepth = false, badge = "Up to 5.1ch"),
-    EAC3("eac3", "E-AC-3 (Dolby Digital Plus)", isLossless = false, maxChannels = 8, supportsVbr = false, supportsBitDepth = false, badge = "Up to 7.1ch"),
-    ALAC("alac", "ALAC (Apple Lossless)", isLossless = true, maxChannels = 8, supportsVbr = false, supportsBitDepth = true, badge = "Apple Lossless"),
+    AC3("ac3", "AC-3", isLossless = false, maxChannels = 6, supportsVbr = false, supportsBitDepth = false, badge = "Up to 5.1ch"),
+    EAC3("eac3", "E-AC-3", isLossless = false, maxChannels = 8, supportsVbr = false, supportsBitDepth = false, badge = "Up to 7.1ch"),
+    ALAC("alac", "ALAC", isLossless = true, maxChannels = 8, supportsVbr = false, supportsBitDepth = true, badge = "Lossless"),
     WMA("wmav2", "WMA v2 (Windows Audio)", isLossless = false, maxChannels = 2, supportsVbr = false, supportsBitDepth = false, badge = "Stereo");
 
     companion object {

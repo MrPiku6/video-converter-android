@@ -72,8 +72,8 @@ enum class ProFeature(
         tag = "BLUR BG"
     ),
     AUDIO_LOSSLESS(
-        displayName = "Lossless & Dolby Studio Audio",
-        description = "Uncompressed & lossless studio audio (FLAC, WAV PCM, ALAC, AIFF, Dolby E-AC3)",
+        displayName = "Lossless & Surround Studio Audio",
+        description = "Uncompressed & lossless studio audio (FLAC, WAV PCM, ALAC, AIFF, E-AC-3)",
         tag = "LOSSLESS"
     ),
     AUDIO_BITRATE_320K(
