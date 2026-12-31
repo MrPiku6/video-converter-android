@@ -617,49 +617,49 @@ enum class AspectRatioPreset(
         "Source Frame"
     ),
     RATIO_9_16(
-        "9:16 Vertical (Reels / Shorts / TikTok)",
+        "9:16 Vertical (Short-Form / Stories)",
         "9:16 Vertical",
-        "Shorts / Reels",
+        "Vertical HD",
         9,
         16,
-        "Full-screen vertical video for YouTube Shorts, Instagram Reels & TikTok",
-        "TikTok / Reels / Shorts"
+        "Full-screen vertical video for short-form clips & stories",
+        "Vertical / Stories"
     ),
     RATIO_16_9(
-        "16:9 Widescreen (YouTube / TV)",
+        "16:9 Widescreen (HD / TV / Web)",
         "16:9 Wide",
-        "YouTube HD",
+        "Widescreen HD",
         16,
         9,
-        "Standard HD/4K horizontal landscape for YouTube, Smart TV & Desktop",
-        "YouTube"
+        "Standard HD/4K horizontal landscape for web, Smart TV & desktop",
+        "Widescreen"
     ),
     RATIO_1_1(
-        "1:1 Square (Instagram / Facebook / X)",
+        "1:1 Square (Social Feed / Carousel)",
         "1:1 Square",
         "Feed Square",
         1,
         1,
         "Universal 1:1 square format for social feeds & carousels",
-        "Instagram"
+        "Square Feed"
     ),
     RATIO_4_5(
-        "4:5 Portrait (Instagram / LinkedIn Feed)",
+        "4:5 Portrait (Tall Feed Post)",
         "4:5 Portrait",
-        "IG Feed Max",
+        "Feed Max",
         4,
         5,
         "Taller portrait post that maximizes vertical screen space in feeds",
-        "IG / LinkedIn Feed"
+        "Portrait Feed"
     ),
     RATIO_4_3(
-        "4:3 Classic (Vintage / Broadcast / iPad)",
+        "4:3 Classic (Vintage / Broadcast / Tablet)",
         "4:3 Classic",
         "Classic TV",
         4,
         3,
         "Classic 4:3 broadcast television & retro camcorder aspect ratio",
-        "Classic TV / iPad"
+        "Classic TV"
     ),
     RATIO_21_9(
         "21:9 Ultrawide (CinemaScope / Anamorphic)",
@@ -671,59 +671,56 @@ enum class AspectRatioPreset(
         "CinemaScope"
     ),
     RATIO_3_4(
-        "3:4 Vertical Portrait (Creator / RedNote)",
+        "3:4 Vertical Portrait (Creator Post)",
         "3:4 Portrait",
         "3:4 Social",
         3,
         4,
         "3:4 vertical portrait frame for creator posts & photography",
-        "Creator / RedNote"
+        "Creator Portrait"
     ),
     RATIO_2_1(
-        "2:1 Univisium (Netflix / Modern Cinema)",
+        "2:1 Univisium (Modern Cinema / 18:9)",
         "2:1 Cinema",
         "Univisium",
         2,
         1,
         "Modern 18:9 / 2:1 streaming & smartphone full-vision cinema ratio",
-        "Netflix / Univisium"
+        "Univisium"
     );
 
     /**
-     * Returns the app-specific multiple framing options for this social platform.
-     * For example, clicking YouTube offers 16:9 Landscape Video, 9:16 YouTube Shorts, and 1:1 Square;
-     * clicking Instagram offers 1:1 Square Post, 4:5 Feed Portrait, 9:16 Reels/Story, and 16:9 Video;
-     * clicking TikTok/Reels offers 9:16 Full Vertical, 4:5 Feed Crop, 1:1 Square, and 16:9 Horizontal.
+     * Returns multiple framing options associated with this aspect-ratio category.
      */
     fun getAppFramingOptions(): List<SocialAppFramingOption> {
         return when (this) {
             ORIGINAL -> emptyList()
             RATIO_9_16 -> listOf(
-                SocialAppFramingOption(RATIO_9_16, "9:16 Full Vertical", "TikTok • Reels • Shorts", "9:16"),
-                SocialAppFramingOption(RATIO_4_5, "4:5 Portrait Feed", "TikTok / IG Feed Crop", "4:5"),
+                SocialAppFramingOption(RATIO_9_16, "9:16 Full Vertical", "Short Video • Stories", "9:16"),
+                SocialAppFramingOption(RATIO_4_5, "4:5 Portrait Feed", "Tall Feed Crop", "4:5"),
                 SocialAppFramingOption(RATIO_1_1, "1:1 Square Feed", "Square Post / Carousel", "1:1"),
-                SocialAppFramingOption(RATIO_16_9, "16:9 Landscape", "TikTok Horizontal Fullscreen", "16:9")
+                SocialAppFramingOption(RATIO_16_9, "16:9 Landscape", "Horizontal Fullscreen", "16:9")
             )
             RATIO_16_9 -> listOf(
-                SocialAppFramingOption(RATIO_16_9, "16:9 YouTube Video", "Standard Landscape (360p–8K)", "16:9"),
-                SocialAppFramingOption(RATIO_9_16, "9:16 YouTube Shorts", "Vertical Shorts Feed (360p–8K)", "9:16"),
-                SocialAppFramingOption(RATIO_1_1, "1:1 Community Square", "YouTube Community / Square", "1:1"),
-                SocialAppFramingOption(RATIO_21_9, "21:9 Cinema Ultrawide", "Theatrical YouTube Widescreen", "21:9")
+                SocialAppFramingOption(RATIO_16_9, "16:9 Widescreen", "Standard Landscape (360p–8K)", "16:9"),
+                SocialAppFramingOption(RATIO_9_16, "9:16 Vertical Clip", "Vertical Feed (360p–8K)", "9:16"),
+                SocialAppFramingOption(RATIO_1_1, "1:1 Square Post", "Universal Square Feed", "1:1"),
+                SocialAppFramingOption(RATIO_21_9, "21:9 Cinema Ultrawide", "Theatrical Widescreen", "21:9")
             )
             RATIO_1_1 -> listOf(
-                SocialAppFramingOption(RATIO_1_1, "1:1 IG Square Post", "Instagram Square & Carousel", "1:1"),
-                SocialAppFramingOption(RATIO_4_5, "4:5 IG Feed Portrait", "Tall Instagram Feed Post", "4:5"),
-                SocialAppFramingOption(RATIO_9_16, "9:16 IG Reels & Story", "Full-Screen Reels / Stories", "9:16"),
-                SocialAppFramingOption(RATIO_16_9, "16:9 IG Landscape", "Horizontal Video Post", "16:9")
+                SocialAppFramingOption(RATIO_1_1, "1:1 Square Post", "Square Feed & Carousel", "1:1"),
+                SocialAppFramingOption(RATIO_4_5, "4:5 Feed Portrait", "Tall Feed Post", "4:5"),
+                SocialAppFramingOption(RATIO_9_16, "9:16 Vertical Story", "Full-Screen Vertical", "9:16"),
+                SocialAppFramingOption(RATIO_16_9, "16:9 Landscape", "Horizontal Video Post", "16:9")
             )
             RATIO_4_5 -> listOf(
-                SocialAppFramingOption(RATIO_4_5, "4:5 Feed Portrait Max", "Instagram & LinkedIn Feed", "4:5"),
+                SocialAppFramingOption(RATIO_4_5, "4:5 Feed Portrait Max", "Vertical Social Feed", "4:5"),
                 SocialAppFramingOption(RATIO_1_1, "1:1 Square Carousel", "Universal Feed Square", "1:1"),
-                SocialAppFramingOption(RATIO_9_16, "9:16 Vertical Reels", "Full-Screen Vertical", "9:16"),
+                SocialAppFramingOption(RATIO_9_16, "9:16 Vertical Full", "Full-Screen Vertical", "9:16"),
                 SocialAppFramingOption(RATIO_3_4, "3:4 Creator Grid", "Profile Grid Portrait", "3:4")
             )
             RATIO_4_3 -> listOf(
-                SocialAppFramingOption(RATIO_4_3, "4:3 Classic TV / iPad", "Retro Broadcast & Camcorder", "4:3"),
+                SocialAppFramingOption(RATIO_4_3, "4:3 Classic TV", "Retro Broadcast & Camcorder", "4:3"),
                 SocialAppFramingOption(RATIO_16_9, "16:9 Widescreen TV", "Modern HDTV Landscape", "16:9"),
                 SocialAppFramingOption(RATIO_1_1, "1:1 Classic Square", "Vintage Square Frame", "1:1")
             )
@@ -733,13 +730,13 @@ enum class AspectRatioPreset(
                 SocialAppFramingOption(RATIO_16_9, "16:9 Standard HD", "16:9 Theatrical Flat", "16:9")
             )
             RATIO_3_4 -> listOf(
-                SocialAppFramingOption(RATIO_3_4, "3:4 RedNote Portrait", "Creator & Photography Post", "3:4"),
-                SocialAppFramingOption(RATIO_9_16, "9:16 Vertical Note", "Full-Screen Creator Video", "9:16"),
-                SocialAppFramingOption(RATIO_1_1, "1:1 Square Post", "Square Note Card", "1:1"),
-                SocialAppFramingOption(RATIO_4_3, "4:3 Landscape Note", "Horizontal Creator Post", "4:3")
+                SocialAppFramingOption(RATIO_3_4, "3:4 Creator Portrait", "Creator & Photography Post", "3:4"),
+                SocialAppFramingOption(RATIO_9_16, "9:16 Vertical Clip", "Full-Screen Creator Video", "9:16"),
+                SocialAppFramingOption(RATIO_1_1, "1:1 Square Post", "Square Feed Card", "1:1"),
+                SocialAppFramingOption(RATIO_4_3, "4:3 Landscape Post", "Horizontal Creator Post", "4:3")
             )
             RATIO_2_1 -> listOf(
-                SocialAppFramingOption(RATIO_2_1, "2:1 Univisium (18:9)", "Netflix & Modern Cinema", "2:1"),
+                SocialAppFramingOption(RATIO_2_1, "2:1 Univisium (18:9)", "Streaming & Modern Cinema", "2:1"),
                 SocialAppFramingOption(RATIO_21_9, "21:9 CinemaScope", "Ultrawide Theatrical", "21:9"),
                 SocialAppFramingOption(RATIO_16_9, "16:9 UHD Streaming", "Standard Smart TV 16:9", "16:9")
             )

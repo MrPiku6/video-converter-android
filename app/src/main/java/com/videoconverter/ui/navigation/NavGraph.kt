@@ -13,6 +13,7 @@ import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
@@ -42,17 +43,65 @@ import com.videoconverter.ui.screens.settings.ConversionSettingsScreen
 import com.videoconverter.ui.screens.settings.ConversionSettingsViewModel
 import com.videoconverter.ui.screens.splash.SplashScreen
 import com.videoconverter.util.FileUtils
-import java.net.URLDecoder
 
 @Composable
 fun NavGraph(
     navController: NavHostController,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    sharedMedia: Pair<Long, VideoItem>? = null,
+    onSharedMediaConsumed: () -> Unit = {}
 ) {
     val context = LocalContext.current
     val navBackStackEntry by navController.currentBackStackEntryAsState()
     val currentRoute = navBackStackEntry?.destination?.route
     val isMobileAdsInitialized by AdMobManager.isSdkInitialized.collectAsState()
+    // Skip Splash when cold-launched via Share Intent so Home stays under Convert and Splash cannot override navigation.
+    val initialStartDestination = remember {
+        if (sharedMedia != null) Screen.Home.route else Screen.Splash.route
+    }
+
+    LaunchedEffect(sharedMedia?.first) {
+        val request = sharedMedia ?: return@LaunchedEffect
+        val item = request.second
+        val isAudio = item.mimeType.startsWith("audio/")
+
+        if (navController.currentBackStackEntry?.destination?.route == Screen.Splash.route) {
+            navController.navigate(Screen.Home.route) {
+                popUpTo(Screen.Splash.route) { inclusive = true }
+                launchSingleTop = true
+            }
+        }
+
+        // Clear any stale batch selection so the shared file is always the active item.
+        ConversionSettingsViewModel.pendingBatchVideos = listOf(item)
+
+        val targetRoute = if (isAudio) {
+            Screen.AudioConverter.createRoute(
+                videoUri = item.uri.toString(),
+                videoPath = item.path,
+                videoName = item.displayName,
+                mode = "audio_converter",
+                durationMs = item.durationMs,
+                sizeBytes = item.sizeBytes
+            )
+        } else {
+            Screen.ConversionSettings.createRoute(
+                videoUri = item.uri.toString(),
+                videoPath = item.path,
+                videoName = item.displayName,
+                mode = "convert",
+                durationMs = item.durationMs,
+                sizeBytes = item.sizeBytes,
+                width = item.width,
+                height = item.height
+            )
+        }
+
+        navController.navigate(targetRoute) {
+            popUpTo(Screen.Home.route)
+        }
+        onSharedMediaConsumed()
+    }
 
     val bottomBarRoutes = listOf(
         Screen.Home.route,
@@ -113,7 +162,7 @@ fun NavGraph(
     ) { innerPadding ->
         NavHost(
             navController = navController,
-            startDestination = Screen.Splash.route,
+            startDestination = initialStartDestination,
             modifier = Modifier
                 .fillMaxSize()
                 .padding(innerPadding),
@@ -254,18 +303,14 @@ fun NavGraph(
                     navArgument("height") { type = NavType.IntType; defaultValue = 0 }
                 )
             ) { backStackEntry ->
-                val encodedUri = backStackEntry.arguments?.getString("videoUri") ?: ""
-                val encodedPath = backStackEntry.arguments?.getString("videoPath") ?: ""
-                val encodedName = backStackEntry.arguments?.getString("videoName") ?: "Video"
+                val uriStr = backStackEntry.arguments?.getString("videoUri") ?: ""
+                val pathStr = backStackEntry.arguments?.getString("videoPath") ?: ""
+                val nameStr = backStackEntry.arguments?.getString("videoName") ?: "Video"
                 val mode = backStackEntry.arguments?.getString("mode") ?: "convert"
                 val durationMs = backStackEntry.arguments?.getLong("durationMs") ?: 0L
                 val sizeBytes = backStackEntry.arguments?.getLong("sizeBytes") ?: 0L
                 val width = backStackEntry.arguments?.getInt("width") ?: 0
                 val height = backStackEntry.arguments?.getInt("height") ?: 0
-
-                val uriStr = URLDecoder.decode(encodedUri, "UTF-8")
-                val pathStr = URLDecoder.decode(encodedPath, "UTF-8")
-                val nameStr = URLDecoder.decode(encodedName, "UTF-8")
 
                 val videoItem = remember(uriStr, pathStr, nameStr, mode, durationMs, sizeBytes, width, height) {
                     VideoItem(
@@ -309,16 +354,12 @@ fun NavGraph(
                     navArgument("sizeBytes") { type = NavType.LongType; defaultValue = 0L }
                 )
             ) { backStackEntry ->
-                val encodedUri = backStackEntry.arguments?.getString("videoUri") ?: ""
-                val encodedPath = backStackEntry.arguments?.getString("videoPath") ?: ""
-                val encodedName = backStackEntry.arguments?.getString("videoName") ?: "Audio"
+                val uriStr = backStackEntry.arguments?.getString("videoUri") ?: ""
+                val pathStr = backStackEntry.arguments?.getString("videoPath") ?: ""
+                val nameStr = backStackEntry.arguments?.getString("videoName") ?: "Audio"
                 val mode = backStackEntry.arguments?.getString("mode") ?: "audio_converter"
                 val durationMs = backStackEntry.arguments?.getLong("durationMs") ?: 0L
                 val sizeBytes = backStackEntry.arguments?.getLong("sizeBytes") ?: 0L
-
-                val uriStr = URLDecoder.decode(encodedUri, "UTF-8")
-                val pathStr = URLDecoder.decode(encodedPath, "UTF-8")
-                val nameStr = URLDecoder.decode(encodedName, "UTF-8")
 
                 val mediaItem = remember(uriStr, pathStr, nameStr, durationMs, sizeBytes) {
                     VideoItem(
@@ -363,18 +404,14 @@ fun NavGraph(
                     navArgument("height") { type = NavType.IntType; defaultValue = 0 }
                 )
             ) { backStackEntry ->
-                val encodedUri = backStackEntry.arguments?.getString("videoUri") ?: ""
-                val encodedPath = backStackEntry.arguments?.getString("videoPath") ?: ""
-                val encodedName = backStackEntry.arguments?.getString("videoName") ?: "Clip"
+                val uriStr = backStackEntry.arguments?.getString("videoUri") ?: ""
+                val pathStr = backStackEntry.arguments?.getString("videoPath") ?: ""
+                val nameStr = backStackEntry.arguments?.getString("videoName") ?: "Clip"
                 val mode = backStackEntry.arguments?.getString("mode") ?: "merge_video"
                 val durationMs = backStackEntry.arguments?.getLong("durationMs") ?: 0L
                 val sizeBytes = backStackEntry.arguments?.getLong("sizeBytes") ?: 0L
                 val width = backStackEntry.arguments?.getInt("width") ?: 0
                 val height = backStackEntry.arguments?.getInt("height") ?: 0
-
-                val uriStr = URLDecoder.decode(encodedUri, "UTF-8")
-                val pathStr = URLDecoder.decode(encodedPath, "UTF-8")
-                val nameStr = URLDecoder.decode(encodedName, "UTF-8")
 
                 val initialClip = VideoItem(
                     id = System.currentTimeMillis(),

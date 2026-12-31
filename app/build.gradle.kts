@@ -6,14 +6,14 @@ plugins {
 
 android {
   namespace = "com.example"
-  compileSdk { version = release(36) { minorApiLevel = 1 } }
+  compileSdk = 37
 
   defaultConfig {
     applicationId = "com.pro.videoconverter"
     minSdk = 29
-    targetSdk = 36
-    versionCode = 11
-    versionName = "2.1.0"
+    targetSdk = 37
+    versionCode = 12
+    versionName = "2.1.1"
 
     testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     vectorDrawables {
@@ -86,8 +86,9 @@ dependencies {
   implementation(libs.kotlinx.coroutines.android)
   implementation(libs.kotlinx.coroutines.core)
 
-  // Google Mobile Ads (AdMob)
+  // Google Mobile Ads (AdMob) & UMP GDPR Consent SDK
   implementation(libs.play.services.ads)
+  implementation(libs.user.messaging.platform)
 
   // FFmpeg Kit with full audio/video codec support
   implementation("dev.ffmpegkit-maintained:ffmpeg-kit-full-gpl:8.1.7")

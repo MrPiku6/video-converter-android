@@ -13,13 +13,16 @@
 -keep class com.videoconverter.data.model.** { *; }
 -keep class com.videoconverter.data.local.entity.** { *; }
 
-# Google Mobile Ads (AdMob)
+# Google Mobile Ads (AdMob) & UMP Consent SDK
 -keep class com.google.android.gms.ads.** { *; }
 -dontwarn com.google.android.gms.ads.**
+-keep class com.google.android.ump.** { *; }
+-dontwarn com.google.android.ump.**
 
 # Security, Network & Anti-Tamper Core
 -keep class com.videoconverter.security.SecurityGuard { *; }
 -keep class com.videoconverter.ads.AdMobManager { *; }
+-keep class com.videoconverter.ads.ConsentManager { *; }
 -keep class com.videoconverter.ads.ProFeatureManager { *; }
 -keep class com.videoconverter.util.NetworkMonitor { *; }
 

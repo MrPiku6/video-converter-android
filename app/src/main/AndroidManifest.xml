@@ -34,7 +34,7 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.VideoConverter"
         android:requestLegacyExternalStorage="true"
-        tools:targetApi="36">
+        tools:targetApi="37">
 
         <!-- Official Google AdMob Test Application ID (replace with your own for production) -->
         <meta-data

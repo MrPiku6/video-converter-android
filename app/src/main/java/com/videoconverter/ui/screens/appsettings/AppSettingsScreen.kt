@@ -1,5 +1,8 @@
 package com.videoconverter.ui.screens.appsettings
 
+import android.app.Activity
+import android.content.Context
+import android.content.ContextWrapper
 import android.widget.Toast
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.AnimatedContent
@@ -46,6 +49,7 @@ import androidx.compose.material.icons.filled.Movie
 import androidx.compose.material.icons.filled.MusicNote
 import androidx.compose.material.icons.filled.Notifications
 import androidx.compose.material.icons.filled.Palette
+import androidx.compose.material.icons.filled.PrivacyTip
 import androidx.compose.material.icons.filled.RestartAlt
 import androidx.compose.material.icons.filled.Bolt
 import androidx.compose.material.icons.filled.Settings
@@ -91,6 +95,8 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.compose.foundation.ScrollState
+import com.videoconverter.ads.AdMobManager
+import com.videoconverter.ads.ConsentManager
 import com.videoconverter.ui.components.premiumHairlineBrush
 import com.videoconverter.ui.components.premiumSurfaceBrush
 import com.videoconverter.ui.theme.LocalThemeIsDark
@@ -1461,6 +1467,9 @@ private fun SettingsCategoryDetailScreen(
                 val detailContext = LocalContext.current
                 val uriHandler = LocalUriHandler.current
                 val sourceCodeUrl = "https://github.com/MrPiku6/video-converter-android"
+                val privacyPolicyUrl = "https://piku-dev.pages.dev/VideoConverter"
+                val consentManager = remember(detailContext) { ConsentManager.getInstance(detailContext) }
+                val isPrivacyOptionsRequired by consentManager.isPrivacyOptionsRequired.collectAsState()
 
                 SettingsSectionHeader(title = "Application & FFmpeg Engine Info")
                 GradientCard(
@@ -1496,6 +1505,51 @@ private fun SettingsCategoryDetailScreen(
                             value = "View All",
                             onClick = onNavigateToFeatures
                         )
+                        Divider(color = DividerColor, thickness = 0.5.dp)
+                        SettingsRowItem(
+                            icon = Icons.Default.Description,
+                            title = "Privacy Policy",
+                            subtitle = "Read how data, media & ads are handled",
+                            value = "Open",
+                            onClick = {
+                                runCatching {
+                                    uriHandler.openUri(privacyPolicyUrl)
+                                }.onFailure {
+                                    Toast.makeText(
+                                        detailContext,
+                                        "Unable to open browser",
+                                        Toast.LENGTH_SHORT
+                                    ).show()
+                                }
+                            }
+                        )
+                        if (isPrivacyOptionsRequired) {
+                            Divider(color = DividerColor, thickness = 0.5.dp)
+                            SettingsRowItem(
+                                icon = Icons.Default.PrivacyTip,
+                                title = "Ad Privacy Choices",
+                                subtitle = "Manage your GDPR & personalized ad consent preferences",
+                                value = "Manage",
+                                onClick = {
+                                    val activity = detailContext.findActivity()
+                                    if (activity != null) {
+                                        consentManager.showPrivacyOptionsForm(activity) { formError ->
+                                            if (formError != null) {
+                                                Toast.makeText(
+                                                    detailContext,
+                                                    "Unable to open privacy options right now.",
+                                                    Toast.LENGTH_SHORT
+                                                ).show()
+                                            } else if (consentManager.canRequestAds) {
+                                                AdMobManager.init(activity.applicationContext)
+                                            } else {
+                                                AdMobManager.clearCachedAds()
+                                            }
+                                        }
+                                    }
+                                }
+                            )
+                        }
                     }
                 }
 
@@ -1632,6 +1686,12 @@ private fun SettingsCategoryDetailScreen(
 
         Spacer(modifier = Modifier.height(36.dp))
     }
+}
+
+private tailrec fun Context.findActivity(): Activity? = when (this) {
+    is Activity -> this
+    is ContextWrapper -> baseContext.findActivity()
+    else -> null
 }
 
 @Composable

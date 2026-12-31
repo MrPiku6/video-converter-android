@@ -11,7 +11,6 @@ class VideoConverterApp : Application(), ImageLoaderFactory {
     override fun onCreate() {
         super.onCreate()
         NotificationHelper.createNotificationChannel(this)
-        com.videoconverter.ads.AdMobManager.init(this)
     }
 
     override fun newImageLoader(): ImageLoader {

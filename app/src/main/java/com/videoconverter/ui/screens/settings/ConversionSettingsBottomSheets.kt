@@ -72,49 +72,49 @@ fun getSocialPlatformVisual(preset: AspectRatioPreset): SocialPlatformVisual {
             icon = Icons.Default.AspectRatio,
             accentColor = PurpleGradientStart,
             secondaryColor = Color(0xFF6366F1),
-            ratioBadge = "Original",
-            platformTitle = "Source Frame",
-            platformSubtitle = "Original Frame",
+            ratioBadge = "Auto",
+            platformTitle = "Original",
+            platformSubtitle = "Source Frame",
             platformTag = "SOURCE"
         )
         AspectRatioPreset.RATIO_9_16 -> SocialPlatformVisual(
-            iconResId = R.drawable.ic_social_tiktok,
+            iconResId = R.drawable.ic_ratio_vertical,
             icon = Icons.Default.Smartphone,
-            accentColor = Color(0xFFFE2C55),
-            secondaryColor = Color(0xFF25F4EE),
+            accentColor = Color(0xFFF43F5E),
+            secondaryColor = Color(0xFF8B5CF6),
             ratioBadge = "9:16",
-            platformTitle = "Reels / Shorts",
-            platformSubtitle = "TikTok • Reels",
+            platformTitle = "Vertical",
+            platformSubtitle = "Short Video",
             platformTag = "9:16 VERTICAL"
         )
         AspectRatioPreset.RATIO_16_9 -> SocialPlatformVisual(
-            iconResId = R.drawable.ic_social_youtube,
+            iconResId = R.drawable.ic_ratio_widescreen,
             icon = Icons.Default.SmartDisplay,
-            accentColor = Color(0xFFFF0000),
-            secondaryColor = Color(0xFFFF4D4D),
+            accentColor = Color(0xFFEF4444),
+            secondaryColor = Color(0xFFF97316),
             ratioBadge = "16:9",
-            platformTitle = "YouTube HD",
-            platformSubtitle = "YouTube • 16:9",
+            platformTitle = "Widescreen",
+            platformSubtitle = "Landscape HD",
             platformTag = "WIDESCREEN"
         )
         AspectRatioPreset.RATIO_1_1 -> SocialPlatformVisual(
-            iconResId = R.drawable.ic_social_instagram,
+            iconResId = R.drawable.ic_ratio_square,
             icon = Icons.Default.CropSquare,
-            accentColor = Color(0xFFE1306C),
-            secondaryColor = Color(0xFFFD1D1D),
+            accentColor = Color(0xFFA855F7),
+            secondaryColor = Color(0xFFEC4899),
             ratioBadge = "1:1",
-            platformTitle = "Instagram 1:1",
-            platformSubtitle = "IG • Square Post",
+            platformTitle = "Square",
+            platformSubtitle = "Feed Post",
             platformTag = "FEED SQUARE"
         )
         AspectRatioPreset.RATIO_4_5 -> SocialPlatformVisual(
-            iconResId = R.drawable.ic_social_ig_feed,
+            iconResId = R.drawable.ic_ratio_portrait_feed,
             icon = Icons.Default.CropPortrait,
             accentColor = Color(0xFF00E5FF),
             secondaryColor = Color(0xFF0091EA),
             ratioBadge = "4:5",
-            platformTitle = "IG Feed Max",
-            platformSubtitle = "IG • Feed Portrait",
+            platformTitle = "Portrait",
+            platformSubtitle = "Feed 4:5",
             platformTag = "FEED PORTRAIT"
         )
         AspectRatioPreset.RATIO_4_3 -> SocialPlatformVisual(
@@ -124,7 +124,7 @@ fun getSocialPlatformVisual(preset: AspectRatioPreset): SocialPlatformVisual {
             secondaryColor = Color(0xFFFF8F00),
             ratioBadge = "4:3",
             platformTitle = "Classic TV",
-            platformSubtitle = "Retro • 4:3 SD",
+            platformSubtitle = "Retro SD",
             platformTag = "CLASSIC TV"
         )
         AspectRatioPreset.RATIO_21_9 -> SocialPlatformVisual(
@@ -133,8 +133,8 @@ fun getSocialPlatformVisual(preset: AspectRatioPreset): SocialPlatformVisual {
             accentColor = Color(0xFF00E676),
             secondaryColor = Color(0xFF1DE9B6),
             ratioBadge = "21:9",
-            platformTitle = "CinemaScope",
-            platformSubtitle = "2.39:1 Cinema",
+            platformTitle = "Cinema",
+            platformSubtitle = "Ultrawide",
             platformTag = "ULTRAWIDE"
         )
         AspectRatioPreset.RATIO_3_4 -> SocialPlatformVisual(
@@ -143,8 +143,8 @@ fun getSocialPlatformVisual(preset: AspectRatioPreset): SocialPlatformVisual {
             accentColor = Color(0xFFFF4757),
             secondaryColor = Color(0xFFFF6B81),
             ratioBadge = "3:4",
-            platformTitle = "Creator 3:4",
-            platformSubtitle = "RedNote • Social",
+            platformTitle = "Creator",
+            platformSubtitle = "Portrait 3:4",
             platformTag = "PORTRAIT POST"
         )
         AspectRatioPreset.RATIO_2_1 -> SocialPlatformVisual(
@@ -153,8 +153,8 @@ fun getSocialPlatformVisual(preset: AspectRatioPreset): SocialPlatformVisual {
             accentColor = Color(0xFF7C4DFF),
             secondaryColor = Color(0xFF536DFE),
             ratioBadge = "2:1",
-            platformTitle = "Univisium 2:1",
-            platformSubtitle = "Netflix • 18:9",
+            platformTitle = "Univisium",
+            platformSubtitle = "Cinema 18:9",
             platformTag = "MODERN CINEMA"
         )
     }
@@ -228,7 +228,7 @@ fun SocialMediaAspectRatioSection(
                 Spacer(modifier = Modifier.height(2.dp))
                 Text(
                     text = if (!isSocialActive) {
-                        "Tap social app to set framing • Resolution updates in Select Resolution"
+                        "Tap ratio to set framing • Resolution updates in Select Resolution"
                     } else if (activeForceRes != ForceResolutionPreset.OFF) {
                         "${config.aspectRatioPreset.displayName} • ${activeForceRes.label}"
                     } else {
@@ -429,7 +429,7 @@ private fun SocialRatioPill(
                 shape = pillShape
             )
             .clickable(onClick = onClick)
-            .padding(start = 8.dp, end = 14.dp, top = 8.dp, bottom = 8.dp)
+            .padding(start = 6.dp, end = 10.dp, top = 6.dp, bottom = 6.dp)
             .testTag("aspect_ratio_tile_${preset.name.lowercase()}"),
         verticalAlignment = Alignment.CenterVertically
     ) {
@@ -437,21 +437,21 @@ private fun SocialRatioPill(
             iconResId = visual.iconResId,
             accentColor = visual.accentColor,
             contentDescription = visual.platformTitle,
-            tileSize = 34.dp,
+            tileSize = 30.dp,
             isSelected = isSelected
         )
-        Spacer(modifier = Modifier.width(10.dp))
+        Spacer(modifier = Modifier.width(7.dp))
         Column {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(
                     text = visual.platformTitle,
-                    fontSize = 12.5.sp,
+                    fontSize = 12.sp,
                     fontWeight = FontWeight.ExtraBold,
                     color = if (isSelected) Color.White else TextPrimary,
                     maxLines = 1,
                     softWrap = false
                 )
-                Spacer(modifier = Modifier.width(5.dp))
+                Spacer(modifier = Modifier.width(4.dp))
                 PremiumBadge(
                     text = if (isSelected) "ACTIVE" else visual.ratioBadge,
                     style = if (isSelected) PremiumBadgeStyle.Glass else PremiumBadgeStyle.Tinted,
@@ -460,12 +460,7 @@ private fun SocialRatioPill(
                 )
             }
             Text(
-                text = if (preset == AspectRatioPreset.ORIGINAL) {
-                    visual.platformSubtitle
-                } else {
-                    val count = ForceResolutionPreset.forAspectRatio(preset).size
-                    "${visual.platformSubtitle} • ${count} Force Res"
-                },
+                text = visual.platformSubtitle,
                 fontSize = 10.sp,
                 color = if (isSelected) Color.White.copy(alpha = 0.85f) else TextSecondary,
                 maxLines = 1,
@@ -1245,14 +1240,14 @@ fun AspectRatioBottomSheetContent(
     // Grouped Force Resolutions per Social Platform / Aspect Ratio (matching Bot's menu_forceres groups)
     val groupedPresets = remember {
         listOf(
-            AspectRatioPreset.RATIO_16_9 to "── 📺 Landscape 16:9 (YouTube / Cinema / TV) ──",
-            AspectRatioPreset.RATIO_9_16 to "── 📱 Shorts / TikTok / Reels 9:16 (Vertical) ──",
-            AspectRatioPreset.RATIO_1_1 to "── ⬛ Square 1:1 (Instagram / Facebook / X) ──",
-            AspectRatioPreset.RATIO_4_5 to "── 📸 Feed Portrait 4:5 (Instagram / LinkedIn Max) ──",
-            AspectRatioPreset.RATIO_3_4 to "── 📱 Creator Portrait 3:4 (RedNote / Social) ──",
-            AspectRatioPreset.RATIO_4_3 to "── 📺 Classic TV 4:3 (Broadcast / Retro / iPad) ──",
+            AspectRatioPreset.RATIO_16_9 to "── 📺 Landscape 16:9 (Widescreen / TV / Web) ──",
+            AspectRatioPreset.RATIO_9_16 to "── 📱 Vertical 9:16 (Short-Form / Stories) ──",
+            AspectRatioPreset.RATIO_1_1 to "── ⬛ Square 1:1 (Social Feed / Carousel) ──",
+            AspectRatioPreset.RATIO_4_5 to "── 📸 Feed Portrait 4:5 (Tall Feed Post) ──",
+            AspectRatioPreset.RATIO_3_4 to "── 📱 Creator Portrait 3:4 (Vertical Post) ──",
+            AspectRatioPreset.RATIO_4_3 to "── 📺 Classic TV 4:3 (Broadcast / Retro) ──",
             AspectRatioPreset.RATIO_21_9 to "── 🎬 CinemaScope 21:9 (Ultrawide Anamorphic) ──",
-            AspectRatioPreset.RATIO_2_1 to "── 🎬 Univisium 2:1 (Netflix / 18:9 Modern Cinema) ──"
+            AspectRatioPreset.RATIO_2_1 to "── 🎬 Univisium 2:1 (Modern Cinema / 18:9) ──"
         )
     }
 

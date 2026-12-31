@@ -4,7 +4,7 @@
 [![Platform](https://img.shields.io/badge/Platform-Android%2010%2B%20(API%2029%2B)-3DDC84.svg?logo=android&logoColor=white)](https://developer.android.com/)
 [![Kotlin](https://img.shields.io/badge/Kotlin-Jetpack%20Compose-7F52FF.svg?logo=kotlin&logoColor=white)](https://kotlinlang.org/)
 [![FFmpegKit](https://img.shields.io/badge/FFmpegKit-8.1.7%20(Full%20GPL)-007808.svg)](https://github.com/ffmpegkit-maintained/ffmpeg-kit)
-[![Version](https://img.shields.io/badge/Version-2.1.0-7C4DFF.svg)](./app/build.gradle.kts)
+[![Version](https://img.shields.io/badge/Version-2.1.1-7C4DFF.svg)](./app/build.gradle.kts)
 
 [![Get it on Google Play](https://img.shields.io/badge/Get_it_on-Google_Play-01875F?style=for-the-badge&labelColor=1F1F1F&logo=google-play&logoColor=3DDC84)](https://play.google.com/store/apps/details?id=com.pro.videoconverter)
 
@@ -24,7 +24,7 @@ An Android **Video & Audio Converter** built with **Kotlin**, **Jetpack Compose 
 - **UI:** Kotlin, Jetpack Compose, Material 3, Compose Navigation
 - **Media Engine:** [`dev.ffmpegkit-maintained:ffmpeg-kit-full-gpl:8.1.7`](https://github.com/ffmpegkit-maintained/ffmpeg-kit)
 - **Persistence & Async:** Room (KSP), DataStore Preferences, Kotlin Coroutines & Flow, Coil (`coil-video`)
-- **Ads Configuration:** Configured with official **Google AdMob Test IDs** out of the box in `AndroidManifest.xml` and `AdMobManager.kt` so the project builds safely without exposing production ad unit IDs.
+- **Ads & Consent Configuration:** Configured with official **Google AdMob Test IDs** out of the box in `AndroidManifest.xml` and `AdMobManager.kt` (alongside Google UMP GDPR consent handling in `ConsentManager.kt`) so the project builds safely without exposing production ad unit IDs.
 
 ## Build & Setup
 
@@ -33,7 +33,7 @@ An Android **Video & Audio Converter** built with **Kotlin**, **Jetpack Compose 
    git clone https://github.com/MrPiku6/video-converter-android.git
    cd video-converter-android
    ```
-2. Open the project in **Android Studio** (JDK 21, Android SDK 36, `minSdk = 29`).
+2. Open the project in **Android Studio** (JDK 21, Android SDK 37, `minSdk = 29`).
 3. Sync Gradle and run the `app` module on an Android 10+ device or emulator.
 4. For your own release builds, configure your own signing config and optional R8 optimization in `app/build.gradle.kts`.
 

@@ -21,3 +21,4 @@ All third-party libraries retain their original copyrights and licenses.
 ## Google Play Services
 
 - **Google Mobile Ads SDK (`com.google.android.gms:play-services-ads`)** — Google APIs Terms of Service (configured with official Google test IDs in this repository)
+- **Google User Messaging Platform (UMP) SDK (`com.google.android.ump:user-messaging-platform`)** — Google APIs Terms of Service

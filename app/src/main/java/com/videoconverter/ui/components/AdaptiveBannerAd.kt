@@ -15,6 +15,7 @@ import androidx.compose.material3.HorizontalDivider
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -38,6 +39,7 @@ import com.google.android.gms.ads.AdSize
 import com.google.android.gms.ads.AdView
 import com.google.android.gms.ads.LoadAdError
 import com.videoconverter.ads.AdMobManager
+import com.videoconverter.ads.ConsentManager
 import com.videoconverter.ui.theme.DividerColor
 import com.videoconverter.ui.theme.LocalThemeIsDark
 import com.videoconverter.util.NetworkMonitor
@@ -61,6 +63,10 @@ fun AdaptiveBannerAdBar(
     if (unitId.isBlank()) return
 
     val context = LocalContext.current
+    val consentManager = remember(context) { ConsentManager.getInstance(context) }
+    val canRequestAds by consentManager.canRequestAdsFlow.collectAsState()
+    if (!canRequestAds) return
+
     val isDark = LocalThemeIsDark.current
     val bannerBackground = if (isDark) Color(0xF5090B14) else Color(0xFAFFFFFF)
 
@@ -104,7 +110,7 @@ fun AdaptiveBannerAdBar(
         }
 
         LaunchedEffect(adView) {
-            if (NetworkMonitor.isNetworkConnected(context)) {
+            if (consentManager.canRequestAds && NetworkMonitor.isNetworkConnected(context)) {
                 hasFailedToLoad = false
                 runCatching { adView.loadAd(AdRequest.Builder().build()) }
             } else {
@@ -118,7 +124,10 @@ fun AdaptiveBannerAdBar(
             val observer = LifecycleEventObserver { _, event ->
                 when (event) {
                     Lifecycle.Event.ON_RESUME -> runCatching {
-                        if ((hasFailedToLoad || !isAdLoaded) && NetworkMonitor.isNetworkConnected(context)) {
+                        if ((hasFailedToLoad || !isAdLoaded) &&
+                            consentManager.canRequestAds &&
+                            NetworkMonitor.isNetworkConnected(context)
+                        ) {
                             hasFailedToLoad = false
                             adView.loadAd(AdRequest.Builder().build())
                         }

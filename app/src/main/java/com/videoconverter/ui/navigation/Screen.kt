@@ -17,9 +17,9 @@ sealed class Screen(val route: String) {
             width: Int = 0,
             height: Int = 0
         ): String {
-            val encodedUri = java.net.URLEncoder.encode(videoUri, "UTF-8")
-            val encodedPath = java.net.URLEncoder.encode(videoPath, "UTF-8")
-            val encodedName = java.net.URLEncoder.encode(videoName, "UTF-8")
+            val encodedUri = encodeArg(videoUri)
+            val encodedPath = encodeArg(videoPath)
+            val encodedName = encodeArg(videoName)
             return "conversion_settings?videoUri=$encodedUri&videoPath=$encodedPath&videoName=$encodedName&mode=$mode&durationMs=$durationMs&sizeBytes=$sizeBytes&width=$width&height=$height"
         }
     }
@@ -32,9 +32,9 @@ sealed class Screen(val route: String) {
             durationMs: Long = 0L,
             sizeBytes: Long = 0L
         ): String {
-            val encodedUri = java.net.URLEncoder.encode(videoUri, "UTF-8")
-            val encodedPath = java.net.URLEncoder.encode(videoPath, "UTF-8")
-            val encodedName = java.net.URLEncoder.encode(videoName, "UTF-8")
+            val encodedUri = encodeArg(videoUri)
+            val encodedPath = encodeArg(videoPath)
+            val encodedName = encodeArg(videoName)
             return "audio_converter?videoUri=$encodedUri&videoPath=$encodedPath&videoName=$encodedName&mode=$mode&durationMs=$durationMs&sizeBytes=$sizeBytes"
         }
     }
@@ -49,9 +49,9 @@ sealed class Screen(val route: String) {
             width: Int = 0,
             height: Int = 0
         ): String {
-            val encodedUri = java.net.URLEncoder.encode(videoUri, "UTF-8")
-            val encodedPath = java.net.URLEncoder.encode(videoPath, "UTF-8")
-            val encodedName = java.net.URLEncoder.encode(videoName, "UTF-8")
+            val encodedUri = encodeArg(videoUri)
+            val encodedPath = encodeArg(videoPath)
+            val encodedName = encodeArg(videoName)
             return "merge_media?videoUri=$encodedUri&videoPath=$encodedPath&videoName=$encodedName&mode=$mode&durationMs=$durationMs&sizeBytes=$sizeBytes&width=$width&height=$height"
         }
     }
@@ -61,4 +61,9 @@ sealed class Screen(val route: String) {
     object History : Screen("history")
     object Settings : Screen("settings")
     object FeaturesOverview : Screen("features_overview")
+
+    private companion object {
+        fun encodeArg(value: String): String =
+            java.net.URLEncoder.encode(value, "UTF-8").replace("+", "%20")
+    }
 }

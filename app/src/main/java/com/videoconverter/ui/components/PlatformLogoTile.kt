@@ -18,10 +18,10 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 
 /*
- * The platform logos are vector drawables designed for a dark backdrop: a white
- * glyph with coloured accents. On a light surface the white glyph disappears, so
- * every logo sits on a dark brand tile instead. The tile is the same in both
- * themes, and its ring and soft glow carry the platform's own colour.
+ * The aspect-ratio frame icons are vector drawables designed for a dark backdrop:
+ * a white glyph with coloured accents. On a light surface the white glyph disappears,
+ * so every icon sits on a dark tile instead. The tile is the same in both themes,
+ * and its ring and soft glow carry the ratio's own accent colour.
  */
 @Composable
 fun PlatformLogoTile(

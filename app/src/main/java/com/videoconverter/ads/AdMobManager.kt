@@ -65,6 +65,7 @@ object AdMobManager {
     fun init(context: Context) {
         val appContext = context.applicationContext
         try {
+            if (!ConsentManager.getInstance(appContext).canRequestAds) return
             if (_isSdkInitialized.value) {
                 loadInterstitial(appContext)
                 loadRewarded(appContext)
@@ -89,6 +90,7 @@ object AdMobManager {
 
     fun loadInterstitial(context: Context) {
         if (isInterstitialLoading || interstitialAd != null) return
+        if (!ConsentManager.getInstance(context).canRequestAds) return
         if (!NetworkMonitor.isNetworkConnected(context)) return
 
         isInterstitialLoading = true
@@ -116,6 +118,7 @@ object AdMobManager {
 
     fun loadRewarded(context: Context) {
         if (isRewardedLoading || rewardedAd != null) return
+        if (!ConsentManager.getInstance(context).canRequestAds) return
         if (!NetworkMonitor.isNetworkConnected(context)) return
 
         isRewardedLoading = true
@@ -253,6 +256,11 @@ object AdMobManager {
             return
         }
 
+        if (!ConsentManager.getInstance(activity).canRequestAds) {
+            onDismissed()
+            return
+        }
+
         if (!SecurityGuard.verifyNetworkAndIntegrity(activity)) {
             onDismissed()
             return
@@ -296,6 +304,15 @@ object AdMobManager {
         clearPendingRewardedRequest(markCancelled = true)
     }
 
+    /**
+     * Drops cached ad objects and cancels pending requests when consent is not granted or revoked.
+     */
+    fun clearCachedAds() {
+        clearPendingRewardedRequest(markCancelled = true)
+        interstitialAd = null
+        rewardedAd = null
+    }
+
     fun showRewardedAd(
         activity: Activity,
         onRewardEarned: () -> Unit,
@@ -306,6 +323,11 @@ object AdMobManager {
         clearPendingRewardedRequest(markCancelled = true)
 
         if (isShowingFullScreenAd) {
+            onAdUnavailable()
+            return
+        }
+
+        if (!ConsentManager.getInstance(activity).canRequestAds) {
             onAdUnavailable()
             return
         }

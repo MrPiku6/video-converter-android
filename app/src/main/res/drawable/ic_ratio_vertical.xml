@@ -1,0 +1,34 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <!-- Generic 9:16 Vertical Video Frame -->
+    <path
+        android:pathData="M16.5,2H7.5C6.12,2 5,3.12 5,4.5V19.5C5,20.88 6.12,22 7.5,22H16.5C17.88,22 19,20.88 19,19.5V4.5C19,3.12 17.88,2 16.5,2Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:startX="5"
+                android:startY="22"
+                android:endX="19"
+                android:endY="2"
+                android:type="linear">
+                <item android:color="#FFF43F5E" android:offset="0.0" />
+                <item android:color="#FF8B5CF6" android:offset="1.0" />
+            </gradient>
+        </aapt:attr>
+    </path>
+    <!-- Inner Portrait Viewport -->
+    <path
+        android:fillColor="#33000000"
+        android:pathData="M7,5H17V17H7V5Z" />
+    <!-- Centered Play Triangle -->
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M10.2,8.5L15.2,11L10.2,13.5V8.5Z" />
+    <!-- Bottom Progress Indicator Bar -->
+    <path
+        android:fillColor="#CCFFFFFF"
+        android:pathData="M9.5,19H14.5C14.78,19 15,19.22 15,19.5C15,19.78 14.78,20 14.5,20H9.5C9.22,20 9,19.78 9,19.5C9,19.22 9.22,19 9.5,19Z" />
+</vector>
